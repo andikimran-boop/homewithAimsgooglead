@@ -96,6 +96,7 @@ input:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 
 
 .help{background:var(--gold-soft);border-radius:12px;padding:14px 16px;font-size:15px;display:flex;flex-direction:column;gap:4px}
 .help strong{font-weight:700}
+.help .hl{border-left:3px solid var(--gold);padding-left:10px;font-weight:600}
 
 .consent{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--muted)}
 .consent input{width:20px;height:20px;margin-top:3px;accent-color:var(--green);flex:none}
@@ -239,6 +240,22 @@ footer .wrap{padding-block:0 40px;font-size:13px;color:var(--muted);display:flex
           </fieldset>
         </div>
 
+        <fieldset class="owner">
+          <legend>Paying for your next home</legend>
+          <div class="grid">
+            <div class="f"><label for="finance_plan">How do you plan to pay? <span class="req">*</span></label>
+              <select id="finance_plan" name="finance_plan" required>
+                <option value="">Choose one</option><option>HDB loan</option><option>Bank loan</option><option>Cash and CPF only, no loan</option><option>Not sure yet</option>
+              </select></div>
+            <div class="f"><label for="cash_savings">Cash you can put towards the purchase <span class="req">*</span></label><div class="money"><input type="text" inputmode="numeric" id="cash_savings" name="cash_savings" data-money required placeholder="0 if none"></div><span class="hint">Savings only, not CPF and not sale proceeds.</span></div>
+          </div>
+          <div class="help" id="cash_help">
+            <strong>Cash you will need upfront</strong>
+            <span>At least <b>$5,000 in cash</b> for the option fee and exercise fee. CPF cannot be used for these.</span>
+            <span id="bank_note">With a <b>bank loan</b>, at least <b>5% of the price must be paid in cash</b>. For a $600,000 home, that is $30,000.</span>
+          </div>
+        </fieldset>
+
         <div class="f" id="consent_field">
           <label class="consent" for="consent"><input type="checkbox" id="consent" name="consent" value="Yes"><span>I consent to Homes with AIMS (PropNex) using this information to prepare my consultation. It is kept confidential and not shared or sold. <span class="req">*</span></span></label>
         </div>
@@ -293,6 +310,7 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyTVWR8DWLxb7dXfDcjM
     form.querySelectorAll('.o1-label').forEach(l => l.textContent = firstName('o1_name','You'));
     form.querySelectorAll('.o2-label').forEach(l => l.textContent = firstName('o2_name','Your spouse'));
     document.getElementById('own_details').hidden = !owns();
+    document.getElementById('bank_note').classList.toggle('hl', val('finance_plan') === 'Bank loan');
   }
   form.addEventListener('input', sync);
   form.addEventListener('change', sync);
@@ -370,7 +388,7 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyTVWR8DWLxb7dXfDcjM
     const out = new URLSearchParams();
     const keys = ['o1_name','o1_dob','o1_mobile','o1_email','o2_name','o2_dob','o2_mobile','o2_email',
       'o1_income','o1_cpf_oa','o2_income','o2_cpf_oa','owns_property','postal','unit','flat_type',
-      'outstanding_loan','loan_type','hdb_loans_used','o1_cpf_principal','o1_cpf_interest','o2_cpf_principal','o2_cpf_interest'];
+      'outstanding_loan','loan_type','hdb_loans_used','o1_cpf_principal','o1_cpf_interest','o2_cpf_principal','o2_cpf_interest','finance_plan','cash_savings'];
     const sp = hasSpouse(), ow = owns();
     keys.forEach(k => {
       let v = '';
