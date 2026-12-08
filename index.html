@@ -319,7 +319,7 @@ footer p+p{margin-top:6px}
       <div class="card" id="check" aria-live="polite">
         <div id="wiz">
           <div class="wiz-top">
-            <h2 data-ms="Semakan jualan percuma">Free sale check</h2>
+            <h2 data-ms="Minta harga jualan &amp; pecahan tunai khas untuk rumah anda">Request your custom sale price &amp; cash proceeds breakdown</h2>
             <ul class="stack" id="stack">
               <li data-ms="Jualan terkini di blok anda, dihantar di WhatsApp">Recent sales in your own block, sent on WhatsApp</li>
               <li data-ms="Anggaran wang tunai selepas jual">Roughly how much cash you'd keep after selling</li>
@@ -363,6 +363,17 @@ footer p+p{margin-top:6px}
               </div>
             </div>
 
+            <!-- Selling timeline -->
+            <div class="step" id="st-timeline" hidden>
+              <p class="qt" data-ms="Bila anda bercadang nak jual?">When are you planning to sell?</p>
+              <div class="opts">
+                <button type="button" class="opt" data-field="timeline" data-val="Within 3 months" data-ms="Dalam 3 bulan">Within 3 months</button>
+                <button type="button" class="opt" data-field="timeline" data-val="3-6 months" data-ms="3–6 bulan">3–6 months</button>
+                <button type="button" class="opt" data-field="timeline" data-val="6-12 months" data-ms="6–12 bulan">6–12 months</button>
+                <button type="button" class="opt" data-field="timeline" data-val="Just checking value" data-ms="Saja nak tahu harga">Just checking the value</button>
+              </div>
+            </div>
+
             <!-- Name -->
             <div class="step" id="st-name" hidden>
               <label class="qt" for="name" data-ms="Siapa nama anda?">What's your name?</label>
@@ -376,8 +387,9 @@ footer p+p{margin-top:6px}
             <div class="step" id="st-mobile" hidden>
               <label class="qt" for="mobile" data-ms="Nombor WhatsApp anda?">What's your WhatsApp number?</label>
               <div class="phone big"><span>+65</span><input id="mobile" name="mobile" inputmode="numeric" autocomplete="tel-national" placeholder="8123 4567" maxlength="9"></div>
-              <button class="btn" type="submit" data-ms="Hantar">Send</button>
-              <p class="fine" data-ms="Dengan menekan Hantar, anda bersetuju Andik atau Mirta menghubungi anda di WhatsApp tentang permintaan ini, selaras dengan PDPA. Tiada spam.">By tapping Send, you agree that Andik or Mirta may contact you on WhatsApp about this request, in line with the PDPA. No spam.</p>
+              <button class="btn" type="submit" data-ms="Minta laporan saya">Request my report</button>
+              <p class="fine callnote" data-ms="Supaya tepat untuk tingkat dan keadaan renovasi rumah anda, Andik akan telefon anda sekejap (2 minit). Laporan khas anda menyusul dalam 30 minit.">To make it accurate for your stack and renovation, Andik will give you a quick 2-minute call. Your custom report follows within 30 minutes.</p>
+              <p class="fine" data-ms="Dengan menekan Minta laporan saya, anda bersetuju Andik atau Mirta menghubungi anda di WhatsApp tentang permintaan ini, selaras dengan PDPA. Tiada spam.">By tapping Request my report, you agree that Andik or Mirta may contact you on WhatsApp about this request, in line with the PDPA. No spam.</p>
             </div>
             <p class="err" id="err" hidden></p>
           </form>
@@ -704,10 +716,10 @@ footer p+p{margin-top:6px}
         st.unitType = b.getAttribute("data-type");
         $("typeOpts").querySelectorAll(".opt").forEach(function(o){ o.setAttribute("aria-pressed", String(o === b)); });
         clearErr();
-        if (st.property === "Landed") { $("st-unit").hidden = true; show("st-name"); } else show("st-unit");
+        if (st.property === "Landed") { $("st-unit").hidden = true; show("st-timeline"); } else show("st-unit");
       });
     });
-    hideFrom(["st-unit","st-name","st-mobile"]);
+    hideFrom(["st-unit","st-timeline","st-name","st-mobile"]);
     show("st-type");
   }
 
@@ -716,7 +728,7 @@ footer p+p{margin-top:6px}
     if (!st.address) { $("found").hidden = true; return; }
     $("found").innerHTML = '<span>'+st.address+'</span><span class="muted">· '+(L.kind[st.property] || "")+'</span><button type="button" id="changeKind">'+L.notRight+'</button>';
     $("found").hidden = false;
-    $("changeKind").addEventListener("click", function(){ hideFrom(["st-type","st-unit","st-name","st-mobile"]); show("st-kind"); });
+    $("changeKind").addEventListener("click", function(){ hideFrom(["st-type","st-unit","st-timeline","st-name","st-mobile"]); show("st-kind"); });
   }
 
   function lookup(){
@@ -725,7 +737,7 @@ footer p+p{margin-top:6px}
     clearErr();
     if (pc === st.postal && st.property) return;
     st.postal = pc; st.area = areaFromPostal(pc); st.address = ""; st.property = "";
-    hideFrom(["st-kind","st-type","st-unit","st-name","st-mobile"]);
+    hideFrom(["st-kind","st-type","st-unit","st-timeline","st-name","st-mobile"]);
     // Address is looked up after the lead submits (OneMap now needs a server-side token).
     $("found").hidden = true;
     show("st-kind");
@@ -743,9 +755,17 @@ footer p+p{margin-top:6px}
     });
   });
 
+  document.querySelectorAll('#st-timeline .opt').forEach(function(b){
+    b.addEventListener("click", function(){
+      st.timeline = b.getAttribute("data-val");
+      document.querySelectorAll('#st-timeline .opt').forEach(function(o){ o.setAttribute("aria-pressed", String(o === b)); });
+      clearErr(); show("st-name");
+    });
+  });
+
   function nextFrom(which){
     var L = T[lang];
-    if (which === "unit") { if (!$("unit").value.trim()) { fail(L.errUnit, $("unit")); return; } clearErr(); show("st-name"); }
+    if (which === "unit") { if (!$("unit").value.trim()) { fail(L.errUnit, $("unit")); return; } clearErr(); show("st-timeline"); }
     if (which === "name") { if (!$("name").value.trim()) { fail(L.errName, $("name")); return; } clearErr(); show("st-mobile"); }
   }
   document.querySelectorAll("[data-next]").forEach(function(b){ b.addEventListener("click", function(){ nextFrom(b.getAttribute("data-next")); }); });
@@ -757,7 +777,7 @@ footer p+p{margin-top:6px}
     if (st.property && !$("st-type").hidden) {
       var keep = st.unitType; setKind(st.property, st.hdbCounts); st.unitType = keep;
       $("typeOpts").querySelectorAll(".opt").forEach(function(o){ o.setAttribute("aria-pressed", String(o.getAttribute("data-type") === keep)); });
-      if (keep) { if (st.property !== "Landed") $("st-unit").hidden = false; if ($("unit").value.trim() || st.property === "Landed") $("st-name").hidden = false; if ($("name").value.trim()) $("st-mobile").hidden = false; }
+      if (keep) { if (st.property !== "Landed") $("st-unit").hidden = false; if ($("unit").value.trim() || st.property === "Landed") $("st-timeline").hidden = false; if (st.timeline) $("st-name").hidden = false; if ($("name").value.trim()) $("st-mobile").hidden = false; }
     }
     foundLine();
   }
@@ -769,7 +789,7 @@ footer p+p{margin-top:6px}
     if (!/^[89]\d{7}$/.test(mobile)) { fail(L.errMobile, $("mobile")); return; }
     var typeLabel = st.property === "HDB" ? T.en.hdb[st.unitType] : st.property === "Condo" ? T.en.condo[st.unitType] : T.en.landed[st.unitType];
     var d = {name:$("name").value.trim(), mobile:mobile, postal:st.postal, address:st.address, unit:$("unit").value.trim(),
-             property:st.property, unitType:typeLabel || "", area:st.area};
+             property:st.property, unitType:typeLabel || "", area:st.area, timeline:st.timeline || ""};
     last = d;
     try {
       if (window.gtag) gtag("set", "user_data", {
@@ -782,7 +802,7 @@ footer p+p{margin-top:6px}
     if (LEAD_WEBHOOK) {
       var body = new URLSearchParams({
         submitted_at:stamp, name:d.name, mobile:mobile.slice(0,4)+" "+mobile.slice(4), wa_link:"https://wa.me/65"+mobile,
-        postal_code:d.postal, address:d.address, unit_no:d.unit, property:d.property, unit_type:d.unitType, area:d.area,
+        postal_code:d.postal, address:d.address, unit_no:d.unit, property:d.property, unit_type:d.unitType, area:d.area, timeline:d.timeline,
         language:lang, page:SOURCE + " | " + location.href
       });
       try { fetch(LEAD_WEBHOOK, {method:"POST", mode:"no-cors", body:body}); } catch(x){}
