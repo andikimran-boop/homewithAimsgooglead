@@ -35,7 +35,12 @@
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
 n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+t.src=v;s=b.getElementsByTagName(e)[0];
+/* Load the Pixel script after the first tap/scroll or 3 s, whichever comes first.
+   Events (PageView, Lead, Contact) queue up in fbq and are all sent once it loads. */
+var go=function(){if(t.parentNode)return;s.parentNode.insertBefore(t,s)};
+['scroll','touchstart','pointerdown','keydown'].forEach(function(x){f.addEventListener(x,go,{passive:true,once:true})});
+setTimeout(go,3000)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1097171766234301');
 fbq('track', 'PageView');
@@ -45,12 +50,13 @@ fbq('track', 'PageView');
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap"></noscript>
 
 <style>
 /* Layout: price-first landing page. Hero + 2-step form on screen one; block prices; proof; short FAQ. Single light brand theme by choice. */
 :root{
-  --forest:#15241F; --teal:#1E5A55; --terra:#C4552F; --gold:#B8893A;
+  --forest:#15241F; --teal:#1E5A55; --terra:#C2532D; --gold:#B8893A;
   --cream:#F3EEE4; --paper:#FBF8F2; --line:#E2DACB; --muted:#5B655F; --ink:#15241F;
   --on-dark:#F6F1E6; --on-dark-muted:#C3CDC6; --wa:#1F8E4F; --err:#B3261E;
   --serif:"Instrument Serif", Georgia, "Times New Roman", serif;
@@ -247,7 +253,7 @@ section{padding-block:56px}
 .vbox .play::before{content:"";margin-left:4px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #fff}
 .vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vid figcaption{font-size:14.5px;line-height:1.35}
-.vid figcaption small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);margin-bottom:3px}
+.vid figcaption small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#A8461F;margin-bottom:3px}
 @media (max-width:899px){.vids{grid-template-columns:1fr 1fr}.vid.short{grid-row:span 2}}
 @media (max-width:600px){.vids{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(80vw,320px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.vid{scroll-snap-align:start}.vid.short{grid-row:auto}.vid.short .vbox{aspect-ratio:16/9}}
 .faq{max-width:760px}
@@ -424,7 +430,7 @@ footer p+p{margin-top:6px}
 
   <section id="story">
     <div class="wrap story">
-      <div class="ph-box"><img src="/img/andik-mirta.png" alt="Andik and Mirta" onerror="this.remove()"></div>
+      <div class="ph-box"><img src="/img/andik-mirta.webp" alt="Andik and Mirta" width="440" height="440" loading="lazy" decoding="async" onerror="this.remove()"></div>
       <div>
         <p class="eyebrow" data-ms="Kisah kami">Our story</p>
         <h2 data-ms="Kenapa saya dan Mirta buat kerja ini">Why Mirta and I do this</h2>
@@ -449,7 +455,7 @@ footer p+p{margin-top:6px}
         <p class="eyebrow" data-ms="Baru dijual oleh kami">Recently sold by us</p>
         <h2 data-ms="Rumah yang kami jual di Timur dan Timur Laut">Homes we've sold in the East and North-East</h2>
       </div>
-      <div class="sold" id="soldList"></div>
+      <div class="sold" id="soldList" tabindex="0" role="region" aria-label="Homes we have sold"></div>
 
       <div class="sec-head sub">
         <h2 data-ms="Apa kata mereka tentang kami">What people say about us</h2>
