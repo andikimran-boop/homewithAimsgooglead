@@ -48,10 +48,19 @@ fbq('track', 'PageView');
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1097171766234301&ev=PageView&noscript=1"/></noscript>
 <!-- End Meta Pixel -->
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap"></noscript>
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/figtree-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/figtree-latin-400-normal.woff2) format('woff2');}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/figtree-latin-500-normal.woff2) format('woff2');}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/figtree-latin-600-normal.woff2) format('woff2');}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/figtree-latin-700-normal.woff2) format('woff2');}
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-400-normal.woff2) format('woff2');}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-400-italic.woff2) format('woff2');}
+@font-face{font-family:'Instrument Serif Fallback';src:local('Times New Roman'),local('Liberation Serif');size-adjust:82.9%;ascent-override:119.5%;descent-override:37.4%;line-gap-override:0%}
+@font-face{font-family:'Figtree Fallback';src:local('Arial'),local('Liberation Sans');size-adjust:100.5%;ascent-override:94.5%;descent-override:24.9%;line-gap-override:0%}
+</style>
 
 <style>
 /* Layout: price-first landing page. Hero + 2-step form on screen one; block prices; proof; short FAQ. Single light brand theme by choice. */
@@ -59,8 +68,8 @@ fbq('track', 'PageView');
   --forest:#15241F; --teal:#1E5A55; --terra:#C2532D; --gold:#B8893A;
   --cream:#F3EEE4; --paper:#FBF8F2; --line:#E2DACB; --muted:#5B655F; --ink:#15241F;
   --on-dark:#F6F1E6; --on-dark-muted:#C3CDC6; --wa:#1F8E4F; --err:#B3261E;
-  --serif:"Instrument Serif", Georgia, "Times New Roman", serif;
-  --sans:"Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif:"Instrument Serif", "Instrument Serif Fallback", Georgia, "Times New Roman", serif;
+  --sans:"Figtree", "Figtree Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme: light;
 }
 *{box-sizing:border-box}
