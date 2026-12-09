@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /pre-check/
+Disallow: /book/
+Disallow: /ads/
+
+Sitemap: https://sell.homeswithaims.com/sitemap.xml
