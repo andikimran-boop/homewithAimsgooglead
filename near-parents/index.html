@@ -301,15 +301,115 @@ footer p+p{margin-top:6px}
   body{padding-bottom:0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* ===== Plan-page look (11 Dec 2026): bold sans headlines, terra pills, cream hero, dark bands ===== */
+:root{--cream:#F6F2EA;--paper:#fff;--line:#E6DFD2;--muted:#5E6762;--gold:#C9A04B;--terra-d:#A9461F;--tint:#EEF4F2}
+body{background:#fff;font-size:17px;line-height:1.6}
+h1,h2,h3,.qt,.logo b,.tagline,.story .sig,.thanks .sig,footer .tl,.range,.blk h3,.ph .bn,.card-photo .ph-fallback,.avatar-fallback{font-family:var(--sans)!important}
+h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.025em}
+.wrap{max-width:1140px}
+.topbar{background:var(--forest);color:var(--on-dark);text-align:center;font-size:13.5px;font-weight:700;letter-spacing:.02em;padding:9px 16px}
+.topbar span{color:var(--gold)}
+.topbar .short{display:none}
+@media (max-width:600px){.topbar .long{display:none}.topbar .short{display:inline}.topbar{font-size:12.5px;padding:7px 12px}}
+header{background:rgba(255,255,255,.96)}
+header .wrap{min-height:66px}
+.logo{flex-direction:column;align-items:flex-start;gap:0;line-height:1.05}
+.logo b{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.logo span{font-size:10.5px;font-weight:700;letter-spacing:.16em;margin-top:3px}
+.hcta b{font-size:15px}
+.hbtn{display:inline-flex;align-items:center;min-height:42px;padding:0 20px;border-radius:999px;background:var(--terra);color:#fff;font-size:15px;font-weight:800;text-decoration:none;white-space:nowrap}
+.hbtn:hover{background:var(--terra-d)}
+@media (max-width:719px){.hbtn{display:none}}
+.lang{background:#fff}
+/* hero */
+.hero{background:var(--cream)}
+.hero .wrap{grid-template-columns:minmax(0,400px) minmax(0,460px);justify-content:center;gap:36px;padding-block:40px 56px}
+.hero-head{grid-column:1/-1;text-align:center;max-width:880px;margin:0 auto}
+.hero-head .eyebrow{color:var(--terra);letter-spacing:.12em}
+.hero h1{font-size:clamp(34px,5.4vw,60px);margin-top:10px}
+.hero h1 em{font-style:normal;color:var(--terra)}
+.tagline{font-size:clamp(17px,1.9vw,19.5px);font-weight:500;color:var(--muted);margin:14px auto 0;max-width:36em}
+.tagline i{display:inline;font-style:normal;font-size:inherit;color:inherit}
+.tagline i::before{content:" "}
+.trust{justify-content:center;margin-top:16px}
+.trust p{font-size:15px}
+.stars{color:#E8A317}
+.hero-photo{margin:0;position:relative;border-radius:20px;overflow:hidden;background:var(--teal);aspect-ratio:4/5;box-shadow:0 24px 50px -28px rgba(21,36,31,.45)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero-photo figcaption{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(21,36,31,.82);color:var(--on-dark);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.4}
+.hero-photo figcaption b{display:block;font-size:16px;color:#fff}
+.card{background:#fff;border-color:var(--line);border-radius:20px}
+.wiz-top h2,.card h2{font-size:26px}
+.qt{font-size:22px;font-weight:800;letter-spacing:-.015em}
+.btn{border-radius:999px;font-weight:800;box-shadow:0 14px 28px -12px rgba(196,85,47,.65)}
+.btn:hover{filter:none;background:var(--terra-d)}
+.btn.wa{box-shadow:none}.btn.wa:hover{background:#18763F}
+.btn.ghost{box-shadow:none}
+.row-in .btn.go{border-radius:14px;box-shadow:none}
+.opt:hover,.opt[aria-pressed="true"]{border-color:var(--terra);background:#FBEFE9;color:var(--terra-d)}
+input.big:focus,.field input:focus,.phone:focus-within{border-color:var(--terra)}
+.thanks .tick{background:#FBEFE9;color:var(--terra)}
+.thanks h2{font-size:30px}
+.thanks .sig,.story .sig{font-weight:800;color:var(--terra);font-size:20px}
+@media (max-width:899px){
+  .hero .wrap{grid-template-columns:1fr;gap:18px;padding-block:22px 40px}
+  .hero-photo{display:none}
+  .hero h1{font-size:clamp(32px,9vw,44px)}
+}
+/* proof + contrast + close (from the plan page) */
+.proof{padding:56px 0 0;text-align:center}
+.proof h2{font-size:clamp(26px,3.4vw,36px)}
+.proof p{color:var(--muted);margin-top:8px}
+.hl{color:var(--terra)}
+.families{margin-top:24px;display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+.families figure{margin:0;grid-column:span 3;height:300px;border-radius:14px;overflow:hidden;background:var(--line)}
+.families figure.w{grid-column:span 6}
+.families img{width:100%;height:100%;object-fit:cover}
+@media (max-width:760px){.families{grid-template-columns:1fr 1fr;gap:8px}.families figure,.families figure.w{grid-column:span 1;height:210px}}
+.contrast{background:var(--forest);color:var(--on-dark);padding:64px 0;margin-top:56px}
+.contrast .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.contrast h2{font-size:clamp(30px,4.4vw,48px)}
+.contrast h2 s{color:var(--on-dark-muted);text-decoration-color:var(--terra);text-decoration-thickness:3px;font-weight:700}
+.contrast h2 em{font-style:normal;color:var(--gold)}
+.contrast p{color:var(--on-dark-muted);font-size:18px}
+.contrast p+p{margin-top:12px}
+.contrast .who{color:var(--on-dark);font-weight:700}
+@media (max-width:899px){.contrast .wrap{grid-template-columns:1fr;gap:20px}.contrast{padding:52px 0;margin-top:44px}}
+.prices{background:#fff;color:var(--ink);padding-top:64px}
+.prices .eyebrow{color:var(--terra)}
+.prices .sec-head p,.prices .source{color:var(--muted)}
+.blk{background:var(--cream);border-color:var(--line)}
+.blk-town{color:var(--terra)}
+.lease{border-color:var(--line);color:var(--muted)}
+.rows{border-top-color:var(--line)}
+.row span:first-child,.row small{color:var(--muted)}
+.eyebrow{color:var(--terra)}
+.sec-head h2{font-size:clamp(28px,4vw,42px)}
+#story{background:var(--cream)}
+.story .ph-box{border-color:#fff}
+.paths b{color:var(--terra)}
+.sold article,.rev{background:#fff}
+.vid figcaption small{color:var(--terra)}
+#faq{background:#fff}
+.close{background:var(--forest);color:var(--on-dark);text-align:center;padding:72px 0}
+.close .hl{color:var(--gold)}
+.close h2{font-size:clamp(30px,4.6vw,50px);max-width:16em;margin-inline:auto}
+.close p{color:var(--on-dark-muted);margin:14px auto 0;max-width:34em;font-size:18px}
+.close .btn{width:auto;padding:0 30px;margin-top:26px;min-height:56px}
+.close .sign{margin-top:22px;color:var(--gold);font-weight:700}
+footer{background:#fff}
+footer .tl{font-weight:800;color:var(--forest)}
 </style>
 </head>
 <body>
-
+<div class="topbar" data-ms="<b class=&quot;long&quot;>Laporan flat percuma</b><b class=&quot;short&quot;>Laporan percuma</b> <span>·</span> Jualan terkini di blok anda <span>·</span> Tiada kewajipan"><b class="long">Free flat report</b><b class="short">Free report</b> <span>·</span> Recent sales in your block <span>·</span> No obligation</div>
 <header>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Homes with AIMS"><b>Homes with AIMS</b><span>PropNex</span></a>
     <div class="hright">
       <p class="hcta"><span data-ms="Ada soalan?">Questions?</span> <b class="num"><span aria-hidden="true">📞</span> 8736 8736</b></p>
+      <a class="hbtn" href="#check" data-ms="Semak harga flat saya">Check my flat's price</a>
       <div class="lang" role="group" aria-label="Language / Bahasa">
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" data-lang="ms" aria-pressed="false">BM</button>
@@ -321,7 +421,7 @@ footer p+p{margin-top:6px}
 <main id="top">
   <div class="hero">
     <div class="wrap">
-      <div>
+      <div class="hero-head">
         <p class="eyebrow" data-ms="Untuk pemilik HDB yang baru cukup MOP">For HDB owners who just hit MOP</p>
         <h1 data-ms="Pindah dekat ibu bapa, ke <em>rumah lebih besar</em>, dengan geran sehingga $30k.">Move near your parents, into a <em>bigger home</em>, with up to $30k in grants.</h1>
         <p class="tagline">Your home, in the right hands.<i>Aimed at what's best for your family.</i></p>
@@ -330,6 +430,7 @@ footer p+p{margin-top:6px}
         </div>
       </div>
 
+      <figure class="hero-photo"><img src="/img/andik-mirta.webp" alt="Andik and Mirta" width="440" height="440" decoding="async" onerror="this.remove()"><figcaption><b>Andik &amp; Mirta</b><span data-ms="Agen PropNex · 100+ keluarga dibantu sejak 2019">PropNex agents · 100+ families helped since 2019</span></figcaption></figure>
       <div class="card" id="check" aria-live="polite">
         <div id="wiz">
           <div class="wiz-top">
@@ -411,6 +512,22 @@ footer p+p{margin-top:6px}
     </div>
   </div>
 
+    <section class="proof">
+    <div class="wrap">
+      <h2 data-ms="&lt;span class=&quot;hl&quot;&gt;100+ keluarga&lt;/span&gt; kami bantu sejak 2019"><span class="hl">100+ families</span> we've helped since 2019</h2>
+      <p data-ms="Jual, naik taraf dan right-size, di seluruh Singapura.">Selling, upgrading and rightsizing, across Singapore.</p>
+      <div class="families"><figure class=""><img src="/img/clients/family-1.webp" srcset="/img/clients/family-1-400.webp 400w, /img/clients/family-1.webp 640w" sizes="(max-width:760px) 50vw, 33vw" decoding="async" loading="lazy" alt="Andik in a planning session with a couple" style="object-position:50% 68%"></figure><figure class=""><img src="/img/clients/family-2.webp" srcset="/img/clients/family-2-400.webp 400w, /img/clients/family-2.webp 640w" sizes="(max-width:760px) 50vw, 33vw" decoding="async" loading="lazy" alt="Key collection at HDB" style="object-position:50% 40%"></figure><figure class=""><img src="/img/clients/family-4.webp" srcset="/img/clients/family-4-400.webp 400w, /img/clients/family-4.webp 640w" sizes="(max-width:760px) 50vw, 33vw" decoding="async" loading="lazy" alt="Andik with a client at HDB key collection" style="object-position:50% 32%"></figure><figure class=""><img src="/img/clients/family-5.webp" srcset="/img/clients/family-5-400.webp 400w, /img/clients/family-5.webp 640w" sizes="(max-width:760px) 50vw, 33vw" decoding="async" loading="lazy" alt="Andik and Mirta with clients in their new flat" style="object-position:50% 50%"></figure><figure class="w"><img src="/img/clients/family-3.webp" srcset="/img/clients/family-3-400.webp 400w, /img/clients/family-3.webp 640w" sizes="(max-width:760px) 50vw, 33vw" decoding="async" loading="lazy" alt="Clients after completion at HDB Hub" style="object-position:50% 62%"></figure><figure class="w"><img src="/img/clients/family-7.webp" srcset="/img/clients/family-7-400.webp 400w, /img/clients/family-7.webp 640w" sizes="(max-width:760px) 50vw, 33vw" decoding="async" loading="lazy" alt="Andik with a family at HDB Hub" style="object-position:50% 50%"></figure></div>
+    </div>
+  </section>
+  <section class="contrast">
+    <div class="wrap">
+      <h2><s>Move far from your parents.</s><br><em>Upgrade near them, safely.</em></h2>
+      <div>
+        <p>Most upgrade plans stop at the selling price. Ours starts with where your parents are, then checks the grant, the loan and the cash you keep.</p>
+        <p class="who">Then you decide. No obligation to list with us.</p>
+      </div>
+    </div>
+  </section>
   <section class="prices" id="prices">
     <div class="wrap">
       <div class="sec-head">
@@ -524,6 +641,14 @@ footer p+p{margin-top:6px}
   </section>
 </main>
 
+  <section class="close">
+    <div class="wrap">
+      <h2 data-ms="Tahu &lt;span class=&quot;hl&quot;&gt;tepat&lt;/span&gt; nilai flat anda sebelum buat keputusan.">Know <span class="hl">exactly</span> what your flat is worth before you decide.</h2>
+      <p data-ms="Jualan terkini di blok anda, dan anggaran wang tunai yang anda simpan. Dihantar di WhatsApp.">Recent sales in your block, and roughly how much cash you'd keep. Sent to you on WhatsApp.</p>
+      <a class="btn" href="#check" data-ms="Semak harga flat saya">Check my flat's price</a>
+      <p class="sign">InshaAllah, we'll meet soon.</p>
+    </div>
+  </section>
 <footer>
   <div class="wrap">
     <p class="tl">Your home, in the right hands.<br>Aimed at what's best for your family.</p>
