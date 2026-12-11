@@ -302,6 +302,15 @@ footer p+p{margin-top:6px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 
+/* simple valuation page (11 Dec 2026) */
+.inreport{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 26px 22px}
+.inreport ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.inreport li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:16.5px;line-height:1.45;font-weight:500}
+.inreport li::before{content:"✓";width:22px;height:22px;border-radius:50%;background:#FBEFE9;color:var(--terra);display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:1px}
+.inreport .who{display:flex;gap:12px;align-items:center;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.inreport .who img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:center 25%}
+.inreport .who b{display:block}.inreport .who span{font-size:14px;color:var(--muted)}
+@media (max-width:899px){.inreport{order:2}.hero .card{order:1}}
 /* thank-you countdown (11 Dec 2026) */
 .next-plan{margin-top:6px;padding:16px;border-radius:14px;background:var(--cream);display:grid;gap:8px;justify-items:center;width:100%}
 .next-plan p{color:var(--ink)!important;font-weight:600}
@@ -309,6 +318,12 @@ footer p+p{margin-top:6px}
 .next-plan .count b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--terra);color:#fff;font-weight:800;margin-left:4px}
 .next-plan .btn{margin-top:4px}
 .stay{background:none;border:0;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:14px;cursor:pointer}
+/* FAQ spacing */
+#faq{padding-top:64px!important}
+#faq .sec-head{margin-bottom:12px}
+#faq details{padding-block:20px}
+#faq summary{line-height:1.4}
+#faq details p{margin-top:12px;line-height:1.6}
 /* ===== Plan-page look (11 Dec 2026): bold sans headlines, terra pills, cream hero, dark bands ===== */
 :root{--cream:#F6F2EA;--paper:#fff;--line:#E6DFD2;--muted:#5E6762;--gold:#C9A04B;--terra-d:#A9461F;--tint:#EEF4F2}
 body{background:#fff;font-size:17px;line-height:1.6}
@@ -438,16 +453,13 @@ footer b,footer a{color:var(--on-dark)}
         </div>
       </div>
 
-      <figure class="hero-photo"><img src="/img/andik-mirta.webp" alt="Andik and Mirta" width="440" height="440" decoding="async" onerror="this.remove()"><figcaption><b>Andik &amp; Mirta</b><span data-ms="Agen PropNex · 100+ keluarga dibantu sejak 2019">PropNex agents · 100+ families helped since 2019</span></figcaption></figure>
+      <div class="inreport"><p class="eyebrow" data-ms="Apa dalam laporan anda">What's in your report</p><ul><li data-ms="Harga indikatif untuk flat anda, ikut tingkat dan saiz">Indicative price for your flat, adjusted for floor and size</li><li data-ms="Setiap jualan terkini di blok anda sendiri, dengan tingkat dan harga">Every recent sale in your own block, with floor and price</li><li data-ms="Jualan di jalan anda dalam 12 bulan lepas: terendah, tengah, tertinggi">Sales on your street in the last 12 months: lowest, middle, highest</li><li data-ms="Peta 4 km di sekitar rumah ibu bapa anda, dan geran yang mungkin anda dapat">A 4 km map around your parents' home, and the grant you may get</li><li data-ms="Flat yang dijual dekat ibu bapa anda, dan had pinjaman HDB dan bank">Flats sold near your parents, and your HDB and bank loan limits</li><li data-ms="Dihantar kepada anda di WhatsApp">Sent to you on WhatsApp</li></ul>
+        <div class="who"><img src="/img/andik-mirta.webp" alt="" width="56" height="56" onerror="this.remove()"><p><b>Andik &amp; Mirta</b><span data-ms="Agen PropNex · 100+ keluarga dibantu sejak 2019">PropNex agents · 100+ families helped since 2019</span></p></div></div>
       <div class="card" id="check" aria-live="polite">
         <div id="wiz">
           <div class="wiz-top">
             <h2 data-ms="Langkah pertama: berapa nilai flat anda?">Step one: what's your flat worth?</h2>
-            <ul class="stack" id="stack">
-              <li data-ms="Jualan terkini di blok anda, dihantar di WhatsApp">Recent sales in your own block, sent on WhatsApp</li>
-              <li data-ms="Kemudian: geran, pinjaman dan jadual untuk pindah sekali">Then: grant, loan and timeline to move once</li>
-              <li data-ms="Tiada kewajipan untuk melantik kami">No obligation to list with us</li>
-            </ul>
+            <p class="sub" data-ms="Percuma · Tiada kewajipan untuk melantik kami">Free · No obligation to list with us</p>
           </div>
 
           <form id="form" novalidate>
@@ -522,109 +534,15 @@ footer b,footer a{color:var(--on-dark)}
     </div>
   </div>
 
-    <section class="proof">
-    <div class="wrap">
-      <h2 data-ms="&lt;span class=&quot;hl&quot;&gt;100+ keluarga&lt;/span&gt; kami bantu sejak 2019"><span class="hl">100+ families</span> we've helped since 2019</h2>
-      <p data-ms="Jual, naik taraf dan right-size, di seluruh Singapura.">Selling, upgrading and rightsizing, across Singapore.</p>
-      <div class="families"><figure class=""><img src="/img/clients/family-1.webp" srcset="/img/clients/family-1-400.webp 400w, /img/clients/family-1.webp 640w" sizes="(max-width:760px) 50vw, 33vw" decoding="async" loading="lazy" alt="Andik in a planning session with a couple" style="object-position:50% 68%"></figure><figure class=""><img src="/img/clients/family-2.webp" srcset="/img/clients/family-2-400.webp 400w, /img/clients/family-2.webp 640w" sizes="(max-width:760px) 50vw, 33vw" decoding="async" loading="lazy" alt="Key collection at HDB" style="object-position:50% 40%"></figure><figure class=""><img src="/img/clients/family-4.webp" srcset="/img/clients/family-4-400.webp 400w, /img/clients/family-4.webp 640w" sizes="(max-width:760px) 50vw, 33vw" decoding="async" loading="lazy" alt="Andik with a client at HDB key collection" style="object-position:50% 32%"></figure><figure class=""><img src="/img/clients/family-5.webp" srcset="/img/clients/family-5-400.webp 400w, /img/clients/family-5.webp 640w" sizes="(max-width:760px) 50vw, 33vw" decoding="async" loading="lazy" alt="Andik and Mirta with clients in their new flat" style="object-position:50% 50%"></figure><figure class="w"><img src="/img/clients/family-3.webp" srcset="/img/clients/family-3-400.webp 400w, /img/clients/family-3.webp 640w" sizes="(max-width:760px) 50vw, 33vw" decoding="async" loading="lazy" alt="Clients after completion at HDB Hub" style="object-position:50% 62%"></figure><figure class="w"><img src="/img/clients/family-7.webp" srcset="/img/clients/family-7-400.webp 400w, /img/clients/family-7.webp 640w" sizes="(max-width:760px) 50vw, 33vw" decoding="async" loading="lazy" alt="Andik with a family at HDB Hub" style="object-position:50% 50%"></figure></div>
-    </div>
-  </section>
-  <section class="contrast">
-    <div class="wrap">
-      <h2><s>Move far from your parents.</s><br><em>Upgrade near them, safely.</em></h2>
-      <div>
-        <p>Most upgrade plans stop at the selling price. Ours starts with where your parents are, then checks the grant, the loan and the cash you keep.</p>
-        <p class="who">Then you decide. No obligation to list with us.</p>
-      </div>
-    </div>
-  </section>
-  <section class="prices" id="prices">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow" data-ms="Harga sebenar · 12 bulan lepas">Real prices · last 12 months</p>
-        <h2 data-ms="Apa yang jiran anda dapat tahun ini">What your neighbours sold for this year</h2>
-        <p data-ms="Ini blok yang lebih baru (pajakan dari 2010) di kawasan Timur dan Timur Laut. Dua flat di blok yang sama boleh berbeza puluhan ribu, ikut tingkat, arah dan keadaan. Sebab itu kami semak flat anda sendiri, bukan purata.">These are newer blocks (leases from 2010) in the East and North-East. Two flats in the same block can differ by tens of thousands, depending on floor, facing and condition. That's why we look at your flat, not an average.</p>
-      </div>
-      <div class="blocks" id="blocks"></div>
-      <p class="source" data-ms="Sumber: data harga jualan semula flat HDB di data.gov.sg. Blok Timur: permohonan berdaftar Dis 2025 hingga Nov 2026. Blok Timur Laut: Nov 2025 hingga Okt 2026. Bilangan dalam kurungan ialah jumlah jualan. Ini harga lepas, bukan penilaian.">Source: HDB resale flat prices on data.gov.sg. East blocks: registered Dec 2025 to Nov 2026. North-East blocks: Nov 2025 to Oct 2026. Numbers in brackets are how many sold. These are past prices, not a valuation.</p>
-      <a class="btn" href="#check" data-ms="Semak harga flat saya">Check my flat's price</a>
-    </div>
-  </section>
+    
+  
+  
 
-  <section id="story">
-    <div class="wrap story">
-      <div class="ph-box"><img src="/img/andik-mirta.webp" alt="Andik and Mirta" width="440" height="440" loading="lazy" decoding="async" onerror="this.remove()"></div>
-      <div>
-        <p class="eyebrow" data-ms="Kisah kami">Our story</p>
-        <h2 data-ms="Kenapa saya dan Mirta buat kerja ini">Why Mirta and I do this</h2>
-        <p data-ms="Kami mahu semua kawan dan keluarga kami, dan semua orang dalam masyarakat kita, naik taraf rumah dengan selamat.">We want all our friends and family, and everyone in our community, to upgrade safely.</p>
-        <p data-ms="Selama bertahun-tahun, ada dua perkara yang terlalu kerap kami lihat. Ada keluarga yang tinggal terlalu lama di flat yang semakin tua, sampai pembeli makin kurang dan susah nak jual bila bersara. Ada pula yang lompat ke rumah lebih besar, kemudian menyesal dua tahun kemudian sebab ansuran terlalu berat.">Over the years we've seen two things happen too often. Some families stay too long in an ageing flat, until the buyer pool shrinks and it's hard to sell at retirement. Others jump to a bigger home and regret it two years later because the instalments are too heavy.</p>
-        <p data-ms="Kedua-duanya berakhir sama: tertekan bila usia meningkat, dan kadang-kadang jadi beban kepada anak-anak. Itulah satu perkara yang setiap ibu bapa yang kami jumpa kata mereka tak mahu.">Both end the same way: stress when we're older, and sometimes becoming a burden to our children. That's the one thing every parent we meet tells us they don't want.</p>
-        <p data-ms="Kami sendiri pernah buat langkah ini, dari BTO 3-bilik ke kondo, jadi kami faham betapa besarnya keputusan ini.">We've made the jump ourselves, from a 3-room BTO to a condo, so we know how big this decision feels.</p>
-        <ul class="paths">
-          <li><b data-ms="Naik taraf">Upgrading</b><span data-ms="Kami guna rangka kerja khas kami, SAFE.">We use our signature framework, SAFE.</span></li>
-          <li><b data-ms="Right-size">Rightsizing</b><span data-ms="Kami rancang supaya rumah seterusnya dibayar penuh, Akaun Persaraan (RA) anda diisi penuh, dan masih ada wang tunai yang selesa untuk persaraan.">We plan for a fully paid next home, a fully funded Retirement Account (RA), and a sizeable sum of cash on hand for retirement.</span></li>
-          <li><b data-ms="Di tengah-tengah">In between</b><span data-ms="Kami guna rangka kerja khas kami, Property Recycling.">We use our signature framework, Property Recycling.</span></li>
-        </ul>
-        <p data-ms="Semuanya supaya rumah anda terus menjadi aset pada tahun-tahun mendatang.">All so that your home stays an asset in the years ahead.</p>
-        <p class="sig">Andik</p>
-      </div>
-    </div>
-  </section>
+  
 
-  <section id="sold">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow" data-ms="Baru dijual oleh kami">Recently sold by us</p>
-        <h2 data-ms="Rumah yang kami jual di Timur dan Timur Laut">Homes we've sold in the East and North-East</h2>
-      </div>
-      <div class="sold" id="soldList" tabindex="0" role="region" aria-label="Homes we have sold"></div>
+  
 
-      <div class="sec-head sub">
-        <h2 data-ms="Apa kata mereka tentang kami">What people say about us</h2>
-      </div>
-      <div class="reviews">
-        <figure class="rev">
-          <span class="stars" aria-label="5 stars">★★★★★</span>
-          <blockquote>“Your attention to detail, responsiveness and dedication made our experience smooth and stress-free!!”</blockquote>
-          <figcaption><b>Diyana</b> · <span data-ms="Jual 4-bilik, Punggol">Sold a 4-room, Punggol</span></figcaption>
-        </figure>
-        <figure class="rev">
-          <span class="stars" aria-label="5 stars">★★★★★</span>
-          <blockquote>“Andik was extremely helpful, open, transparent, and reliable through the whole process.”</blockquote>
-          <figcaption><b>Shina</b> · <span data-ms="Jual 4-bilik, Punggol">Sold a 4-room, Punggol</span></figcaption>
-        </figure>
-        <figure class="rev">
-          <span class="stars" aria-label="5 stars">★★★★★</span>
-          <blockquote>“Andik was effective in protecting my interests as his client… I felt safe with him handling my real estate transaction.”</blockquote>
-          <figcaption><b>Nabil</b> · <span data-ms="Jual 4-bilik, Punggol">Sold a 4-room, Punggol</span></figcaption>
-        </figure>
-      </div>
-
-      <div class="sec-head sub">
-        <h2 data-ms="Testimoni daripada pelanggan yang gembira">Testimonials from happy clients</h2>
-      </div>
-      <div class="vids" id="vids">
-        <figure class="vid short">
-          <button class="vbox" type="button" data-yt="N0Gbht4hh9E" aria-label="Play: First-time HDB buyer Fikry's testimonial"><img src="https://i.ytimg.com/vi/N0Gbht4hh9E/hq2.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span></button>
-          <figcaption><small data-ms="Kisah pelanggan">Client story</small>Fikry, <span data-ms="pembeli HDB kali pertama">first-time HDB buyer</span></figcaption>
-        </figure>
-        <figure class="vid">
-          <button class="vbox" type="button" data-yt="avTZy2KYlcc" aria-label="Play: How to plan for a comfortable life for your family"><img src="https://i.ytimg.com/vi/avTZy2KYlcc/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span></button>
-          <figcaption><small data-ms="Video">Video</small>How to plan for a comfortable life for your family</figcaption>
-        </figure>
-        <figure class="vid">
-          <button class="vbox" type="button" data-yt="4WSISVci6-c" aria-label="Play: Helping families decide clearly, not emotionally"><img src="https://i.ytimg.com/vi/4WSISVci6-c/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span></button>
-          <figcaption><small data-ms="Video">Video</small>Helping families decide clearly, not emotionally</figcaption>
-        </figure>
-        <figure class="vid">
-          <button class="vbox" type="button" data-yt="PPS65KrOp84" aria-label="Play: Right-size tanpa tersangkut CPF dan timeline HDB"><img src="https://i.ytimg.com/vi/PPS65KrOp84/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span></button>
-          <figcaption><small data-ms="Video (BM)">Video (BM)</small>Right-size: pindah tanpa tersangkut CPF &amp; timeline HDB</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
+  <div hidden><div id="blocks"></div><div id="soldList"></div></div>
   <section id="faq" style="padding-top:0">
     <div class="wrap faq">
       <div class="sec-head">
@@ -650,14 +568,7 @@ footer b,footer a{color:var(--on-dark)}
   </section>
 </main>
 
-  <section class="close">
-    <div class="wrap">
-      <h2 data-ms="Tahu &lt;span class=&quot;hl&quot;&gt;tepat&lt;/span&gt; nilai flat anda sebelum buat keputusan.">Know <span class="hl">exactly</span> what your flat is worth before you decide.</h2>
-      <p data-ms="Jualan terkini di blok anda, dan anggaran wang tunai yang anda simpan. Dihantar di WhatsApp.">Recent sales in your block, and roughly how much cash you'd keep. Sent to you on WhatsApp.</p>
-      <a class="btn" href="#check" data-ms="Semak harga flat saya">Check my flat's price</a>
-      <p class="sign">InshaAllah, we'll meet soon.</p>
-    </div>
-  </section>
+  
 <footer>
   <div class="wrap">
     <p class="tl">Your home, in the right hands.<br>Aimed at what's best for your family.</p>
