@@ -11,7 +11,7 @@ module.exports = (req, res) => {
   let m = "";
   try { m = String((req.body && req.body.m) || (req.query && req.query.m) || ""); } catch (e) {}
   m = m.replace(/\D/g, "").replace(/^65(?=\d{8}$)/, "");
-  const key = process.env.AGENT_KEY;
+  const key = process.env.AGENT_KEY || process.env.Agent_key;   // saved in Vercel as "Agent_key"
   if (!key || !/^[89]\d{7}$/.test(m) || TESTERS.has(m)) return res.status(200).json({ agent: false });
   const h = crypto.createHmac("sha256", Buffer.from(key, "hex")).update(m).digest("hex").slice(0, 20);
   res.status(200).json({ agent: LIST.has(h) });
