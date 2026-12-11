@@ -726,6 +726,18 @@ footer b,footer a{color:var(--on-dark)}
     var i = el.querySelector("input"); if (i && !i.value) setTimeout(function(){ i.focus({preventScroll:true}); }, 120);
   }
   function hideFrom(ids){ ids.forEach(function(id){ $(id).hidden = true; }); }
+  var agentChecked = "";
+  function checkAgent(m){   // true only when the server says the number is a registered agent; any error lets them through
+    return new Promise(function(done){
+      var t = setTimeout(function(){ done(false); }, 2500);
+      try {
+        fetch("/api/agent", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({m: m})})
+          .then(function(r){ return r.ok ? r.json() : {agent: false}; })
+          .then(function(j){ clearTimeout(t); done(!!(j && j.agent)); })
+          .catch(function(){ clearTimeout(t); done(false); });
+      } catch(e){ clearTimeout(t); done(false); }
+    });
+  }
   function fail(msg, el){ var e = $("err"); e.textContent = msg; e.hidden = false; if (el) el.focus(); }
   function clearErr(){ $("err").hidden = true; }
   function digits(v){ return v.replace(/\D/g,""); }
@@ -828,6 +840,16 @@ footer b,footer a{color:var(--on-dark)}
     var L = T[lang];
     var mobile = digits($("mobile").value).replace(/^65(?=\d{8}$)/,"");
     if (!/^[89]\d{7}$/.test(mobile)) { fail(L.errMobile, $("mobile")); return; }
+    // 12 Dec 2026: registered agents can't use the valuation form (checked on the server, /api/agent)
+    if (agentChecked !== mobile) {
+      var form = this;
+      checkAgent(mobile).then(function(isAgent){
+        if (isAgent) { fail(lang === "ms" ? "Halaman ini untuk pemilik rumah. Anda ejen hartanah? WhatsApp Andik di 8736 8736." : "This page is for homeowners. Are you a property agent? WhatsApp Andik at 8736 8736.", $("mobile")); return; }
+        agentChecked = mobile;
+        if (form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event("submit", {cancelable: true}));
+      });
+      return;
+    }
     var typeLabel = st.property === "HDB" ? T.en.hdb[st.unitType] : st.property === "Condo" ? T.en.condo[st.unitType] : T.en.landed[st.unitType];
     var d = {name:$("name").value.trim(), mobile:mobile, postal:st.postal, address:st.address, unit:$("unit").value.trim(),
              property:st.property, unitType:typeLabel || "", area:st.area};
