@@ -423,6 +423,10 @@ input.big:focus,.field input:focus,.phone:focus-within{border-color:var(--terra)
 footer{background:#0F1A16;color:#93A098;border-top:0;padding:34px 0 30px}
 footer .tl{font-weight:800;color:var(--on-dark)}
 footer b,footer a{color:var(--on-dark)}
+/* desktop: hero, then form, then what's in the report, one column (Andik 12 Dec) */
+.hero .wrap{grid-template-columns:minmax(0,600px)!important;justify-content:center}
+.hero .card{order:1}
+.inreport{order:2}
 </style>
 </head>
 <body>
