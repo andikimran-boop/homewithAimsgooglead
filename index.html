@@ -717,7 +717,11 @@ footer b,footer a{color:var(--on-dark)}
   /* ===== Tracking ===== */
   function convert(label, sendTo){
     try { if (window.gtag) { gtag("event","conversion",{send_to:sendTo}); gtag("event", label); } } catch(e){}
-    try { if (window.fbq) { if (label === "generate_lead") fbq("track", "Lead"); else if (label === "whatsapp_click") fbq("track", "Contact"); } } catch(e){}
+    // 12 Dec 2026: every Meta event carries its own eventID so Meta can match it to the server copy of the same
+    // event and count it once. If a server event is ever sent (Make.com / CAPI), send the same id as event_id.
+    var eid = label + "-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
+    try { if (window.fbq) { if (label === "generate_lead") fbq("track", "Lead", {}, {eventID: eid}); else if (label === "whatsapp_click") fbq("track", "Contact", {}, {eventID: eid}); } } catch(e){}
+    return eid;
   }
   (function(){ var h = document.querySelector("header"), on = false;
     function chk(){ var y = window.scrollY || 0; if (!on && y > 140) { on = true; h.classList.add("compact"); } else if (on && y < 40) { on = false; h.classList.remove("compact"); } }
@@ -876,13 +880,14 @@ footer b,footer a{color:var(--on-dark)}
       });
     } catch(e){}
     // 11 Dec 2026: no ad conversions for Andik and Mirta's own test submissions (8736 8736, 9710 8150, 9450 8732)
-    if (["87368736","97108150","94508732"].indexOf(mobile) < 0) convert("generate_lead", SEND_TO_FORM);
+    var leadEventId = "";
+    if (["87368736","97108150","94508732"].indexOf(mobile) < 0) leadEventId = convert("generate_lead", SEND_TO_FORM);
     var stamp = new Date().toLocaleString("en-SG",{timeZone:"Asia/Singapore",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
     if (LEAD_WEBHOOK) {
       var body = new URLSearchParams({
         submitted_at:stamp, name:d.name, mobile:mobile.slice(0,4)+" "+mobile.slice(4), wa_link:"https://wa.me/65"+mobile,
         postal_code:d.postal, address:d.address, unit_no:d.unit, property:d.property, unit_type:d.unitType, area:d.area, timeline:d.timeline,
-        language:lang, page:SOURCE + " | " + location.href
+        language:lang, page:SOURCE + " | " + location.href, event_id:leadEventId
       });
       try { fetch(LEAD_WEBHOOK, {method:"POST", mode:"no-cors", body:body}); } catch(x){}
     }
