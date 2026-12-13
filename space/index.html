@@ -428,6 +428,9 @@ footer b,footer a{color:var(--on-dark)}
 .hero .wrap{grid-template-columns:minmax(0,600px)!important;justify-content:center}
 .hero .card{order:1}
 .inreport{order:2}
+.hero-head .hsub{font-size:clamp(18px,2vw,22px);line-height:1.4;font-weight:500;color:var(--ink);margin:12px auto 0;max-width:30em}
+.hero-head .trust{margin-top:14px}.hero-head .trust img{width:44px;height:44px}.hero-head .trust p{text-align:left;line-height:1.35;font-size:14px}
+@media (min-width:900px){.hero .wrap{padding-top:22px!important}}
 </style>
 </head>
 <body>
@@ -451,10 +454,11 @@ footer b,footer a{color:var(--on-dark)}
     <div class="wrap">
       <div class="hero-head">
         <p class="eyebrow" data-ms="Untuk keluarga yang tinggal di flat 3-bilik">For families in a 3-room flat</p>
-        <h1 data-ms="Flat 3-bilik dah sempit? Tengok dulu berapa flat anda <em>boleh dijual</em>.">Outgrown your <span style="white-space:nowrap">3-room?</span> See what your flat can <em>sell for</em> first.</h1>
-        <p class="tagline">Your home, in the right hands.<i>Aimed at what's best for your family.</i></p>
+        <h1 data-ms="Flat <span style=&quot;white-space:nowrap&quot;>3-bilik</span> dah <em>sempit?</em>">Outgrown your <span style="white-space:nowrap"><em>3-room?</em></span></h1>
+        <p class="hsub" data-ms="Tengok berapa flat anda boleh dijual, dan saiz yang anda mampu seterusnya.">See what it can sell for, and what you can move up to next.</p>
         <div class="trust">
-          <p><span class="stars" aria-hidden="true">★★★★★</span> <span data-ms="65+ ulasan Google">65+ Google reviews</span></p>
+          <img src="/img/andik-mirta.webp" alt="Andik and Mirta" width="44" height="44">
+          <p><b>Andik &amp; Mirta, PropNex</b><br><span class="stars" aria-hidden="true">★★★★★</span> <span data-ms="65+ ulasan Google">65+ Google reviews</span></p>
         </div>
       </div>
 
