@@ -827,7 +827,7 @@ footer b,footer a{color:var(--on-dark)}
 
   /* ===== DATA: HDB resale (data.gov.sg). [type, min, max, sales] in S$ thousands. =====
      Punggol and Sengkang, leases from 2010, resale applications registered Dec 2025 – Nov 2026 (pulled 14 Dec 2026).
-     Busiest block per street with both 4-room and 5-room sales. /east/ has its own copy of this page; don't copy over it. */
+     Busiest block per street with both 4-room and 5-room sales. /east redirects to / (vercel.json). / is the control body; /near-parents and /space copy it and change only head tags + headline. */
   var BLOCKS = [
     {town:"Punggol", blk:"422A Northshore Dr", lease:2021, rows:[["4 ROOM",708,848,7],["5 ROOM",880,1100,16]]},
     {town:"Sengkang", blk:"356B Anchorvale Lane", lease:2021, rows:[["4 ROOM",645,728,4],["5 ROOM",840,1013,12]]},
