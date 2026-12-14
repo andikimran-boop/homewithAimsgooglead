@@ -469,6 +469,16 @@ footer b,footer a{color:var(--on-dark)}
 #meet{background:var(--cream)}
 #meet .person{background:#fff}
 #faq{background:#fff;padding-top:56px!important}
+
+/* CTA: same label, centred, slow bounce (Andik 14 Dec) */
+.cta-row{text-align:center;margin-top:34px}
+@keyframes ctaBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.cta-row .btn{animation:ctaBounce 2.4s ease-in-out infinite}
+.cta-row .btn:hover{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.cta-row .btn{animation:none}}
+/* sample report under the list on all screens */
+.inr-grid{grid-template-columns:1fr!important;gap:20px}
+.sample{max-width:480px;margin:6px auto 0}
 </style>
 </head>
 <body>
@@ -494,7 +504,7 @@ footer b,footer a{color:var(--on-dark)}
         <h1 data-ms="Nak jual? Tengok <em>angka sebenar</em> dulu.">Thinking of selling? See the <em>real numbers</em> first.</h1>
       </div>
 
-      <div class="inreport"><p class="eyebrow" data-ms="Apa dalam laporan anda">What's in your report</p><div class="inr-grid"><ul><li><p><b data-ms="Tahu harga anda sebelum orang lain beritahu harga mereka.">Know your number before anyone else tells you theirs.</b><span data-ms="Harga sebenar flat anda, dikira ikut tingkat dan saiz anda. Bukan teka-teka.">Your flat's real price, worked out for your floor and your size. No guessing.</span></p></li><li><p><b data-ms="Tengok apa yang jiran anda betul-betul dapat.">See what your neighbours actually got.</b><span data-ms="Setiap jualan terkini di blok anda: tingkat berapa, harga berapa.">Every recent sale in your block: which floor, what price.</span></p></li><li><p><b data-ms="Jalan anda, dalam tiga angka.">Your street, in three numbers.</b><span data-ms="Jualan terendah, tengah dan tertinggi dalam 12 bulan lepas.">The lowest, middle and highest sale of the last 12 months.</span></p></li><li><p><b data-ms="Tahu bila anda di puncak.">Know when you're on top.</b><span data-ms="Trend harga bertahun-tahun, dan berapa sebenarnya nilai tingkat lebih tinggi.">Years of price trend, and what a higher floor is really worth.</span></p></li><li><p><b data-ms="Jam pajakan anda.">The clock on your lease.</b><span data-ms="Berapa tahun lagi berbaki, dan fakta tentang blok anda.">How many years are left, and the facts on your block.</span></p></li><li><p><b data-ms="Terus ke WhatsApp anda.">Straight to your WhatsApp.</b><span data-ms="Tak perlu tunggu, tak perlu kejar.">No waiting, no chasing.</span></p></li></ul><figure class="sample"><img src="/img/sample-report.webp" alt="Sample of the home report, blurred" width="782" height="763" loading="lazy" decoding="async"><figcaption data-ms="Contoh laporan">Sample report</figcaption></figure></div></div>
+      <div class="inreport"><p class="eyebrow" data-ms="Apa dalam laporan anda">What's in your report</p><div class="inr-grid"><ul><li><p><b data-ms="Tahu harga anda sebelum orang lain beritahu harga mereka.">Know your number before anyone else tells you theirs.</b><span data-ms="Harga sebenar flat anda, dikira ikut tingkat dan saiz anda. Bukan teka-teka.">Your flat's real price, worked out for your floor and your size. No guessing.</span></p></li><li><p><b data-ms="Tengok apa yang jiran anda betul-betul dapat.">See what your neighbours actually got.</b><span data-ms="Setiap jualan terkini di blok anda: tingkat berapa, harga berapa.">Every recent sale in your block: which floor, what price.</span></p></li><li><p><b data-ms="Jalan anda, dalam tiga angka.">Your street, in three numbers.</b><span data-ms="Jualan terendah, tengah dan tertinggi dalam 12 bulan lepas.">The lowest, middle and highest sale of the last 12 months.</span></p></li><li><p><b data-ms="Tahu bila anda di puncak.">Know when you're on top.</b><span data-ms="Trend harga bertahun-tahun, dan berapa sebenarnya nilai tingkat lebih tinggi.">Years of price trend, and what a higher floor is really worth.</span></p></li><li><p><b data-ms="Jam pajakan anda.">The clock on your lease.</b><span data-ms="Berapa tahun lagi berbaki, dan fakta tentang blok anda.">How many years are left, and the facts on your block.</span></p></li><li><p><b data-ms="Terus ke WhatsApp anda.">Straight to your WhatsApp.</b><span data-ms="Tak perlu tunggu, tak perlu kejar.">No waiting, no chasing.</span></p></li></ul><figure class="sample"><img src="/img/sample-report-p3.webp" alt="Sample of the home report, blurred" width="782" height="763" loading="lazy" decoding="async"><figcaption data-ms="Contoh laporan">Sample report</figcaption></figure></div></div>
       <div class="card" id="check" aria-live="polite">
         <div id="wiz">
           <div class="wiz-top">
@@ -592,7 +602,7 @@ footer b,footer a{color:var(--on-dark)}
       </div>
       <div class="blocks" id="blocks"></div>
       <p class="source" data-ms="Sumber: data harga jualan semula flat HDB di data.gov.sg, permohonan berdaftar Dis 2025 hingga Nov 2026. Bilangan dalam kurungan ialah jumlah jualan. Ini harga lepas, bukan penilaian.">Source: HDB resale flat prices on data.gov.sg, registered Dec 2025 to Nov 2026. Numbers in brackets are how many sold. These are past prices, not a valuation.</p>
-      <a class="btn" href="#check" data-ms="Semak harga flat saya">Check my flat's price</a>
+      <div class="cta-row"><a class="btn" href="#check" data-ms="Semak harga flat saya">Check my flat's price</a></div>
     </div>
   </section>
 
@@ -647,7 +657,7 @@ footer b,footer a{color:var(--on-dark)}
           <figcaption><small data-ms="Video (BM)">Video (BM)</small>Right-size: pindah tanpa tersangkut CPF &amp; timeline HDB</figcaption>
         </figure>
       </div>
-      <div class="cta-row"><a class="btn" href="#check" data-ms="Dapatkan laporan penilaian percuma">Get my free valuation report</a></div>
+      <div class="cta-row"><a class="btn" href="#check" data-ms="Semak harga flat saya">Check my flat's price</a></div>
     </div>
   </section>
 
@@ -679,7 +689,7 @@ footer b,footer a{color:var(--on-dark)}
       </div>
     </div>
     <div class="wrap">
-      <div class="cta-row"><a class="btn" href="#check" data-ms="Dapatkan laporan penilaian percuma">Get my free valuation report</a></div>
+      <div class="cta-row"><a class="btn" href="#check" data-ms="Semak harga flat saya">Check my flat's price</a></div>
     </div>
   </section>
 
@@ -717,7 +727,7 @@ footer b,footer a{color:var(--on-dark)}
         <summary data-ms="Sejauh mana tepatnya harga ini?">How accurate is the price?</summary>
         <p data-ms="Ia berdasarkan jualan HDB sebenar di blok dan jalan anda, diselaraskan ikut tingkat dan saiz. Ia panduan, bukan penilaian rasmi. Arah, keadaan dan renovasi boleh ubah harga, jadi Andik boleh sahkan dalam panggilan ringkas.">It's based on real HDB sales in your block and street, adjusted for floor and size. It's a guide, not a formal valuation. Facing, condition and renovation can move the price, so Andik can confirm it in a short call.</p>
       </details>
-      <div class="cta-row"><a class="btn" href="#check" data-ms="Dapatkan laporan penilaian percuma">Get my free valuation report</a></div>
+      <div class="cta-row"><a class="btn" href="#check" data-ms="Semak harga flat saya">Check my flat's price</a></div>
     </div>
   </section>
 </main>
