@@ -456,6 +456,19 @@ footer b,footer a{color:var(--on-dark)}
 @media (max-width:899px){.hero .wrap{padding-block:12px 36px;gap:16px}.hero h1{font-size:clamp(30px,8.4vw,40px)}}
 @media (max-width:600px){.inr-grid{grid-template-columns:1fr}.sample{max-width:340px;margin:4px auto 0}.inreport{padding:22px 18px 18px}}
 .families figure.w{grid-column:span 4}
+
+.inreport li p{margin:0}
+.inreport li b{display:block;font-weight:800;font-size:16.5px;line-height:1.3;color:var(--ink)}
+.inreport li span{display:block;font-weight:500;font-size:15px;color:var(--muted);margin-top:2px}
+.inreport ul{gap:14px}
+/* alternate section colours */
+#prices{background:#fff}
+#sold{background:var(--cream)}
+#sold .sold article,#sold .rev{background:#fff}
+#families{background:#fff;padding:56px 0}
+#meet{background:var(--cream)}
+#meet .person{background:#fff}
+#faq{background:#fff;padding-top:56px!important}
 </style>
 </head>
 <body>
@@ -481,7 +494,7 @@ footer b,footer a{color:var(--on-dark)}
         <h1 data-ms="Nak jual? Tengok <em>angka sebenar</em> dulu.">Thinking of selling? See the <em>real numbers</em> first.</h1>
       </div>
 
-      <div class="inreport"><p class="eyebrow" data-ms="Apa dalam laporan anda">What's in your report</p><div class="inr-grid"><ul><li data-ms="Harga indikatif untuk flat anda, ikut tingkat dan saiz">Indicative price for your flat, adjusted for floor and size</li><li data-ms="Setiap jualan terkini di blok anda sendiri, dengan tingkat dan harga">Every recent sale in your own block, with floor and price</li><li data-ms="Jualan di jalan anda dalam 12 bulan lepas: terendah, tengah, tertinggi">Sales on your street in the last 12 months: lowest, middle, highest</li><li data-ms="Trend harga dari tahun ke tahun, dan berapa lebih tingkat tinggi dijual">Price trend over the years, and how much more higher floors sell for</li><li data-ms="Baki pajakan dan butiran blok anda">Lease remaining and your block's details</li><li data-ms="Dihantar kepada anda di WhatsApp">Sent to you on WhatsApp</li></ul><figure class="sample"><img src="/img/sample-report.webp" alt="Sample of the home report, blurred" width="782" height="763" loading="lazy" decoding="async"><figcaption data-ms="Contoh laporan">Sample report</figcaption></figure></div></div>
+      <div class="inreport"><p class="eyebrow" data-ms="Apa dalam laporan anda">What's in your report</p><div class="inr-grid"><ul><li><p><b data-ms="Tahu harga anda sebelum orang lain beritahu harga mereka.">Know your number before anyone else tells you theirs.</b><span data-ms="Harga sebenar flat anda, dikira ikut tingkat dan saiz anda. Bukan teka-teka.">Your flat's real price, worked out for your floor and your size. No guessing.</span></p></li><li><p><b data-ms="Tengok apa yang jiran anda betul-betul dapat.">See what your neighbours actually got.</b><span data-ms="Setiap jualan terkini di blok anda: tingkat berapa, harga berapa.">Every recent sale in your block: which floor, what price.</span></p></li><li><p><b data-ms="Jalan anda, dalam tiga angka.">Your street, in three numbers.</b><span data-ms="Jualan terendah, tengah dan tertinggi dalam 12 bulan lepas.">The lowest, middle and highest sale of the last 12 months.</span></p></li><li><p><b data-ms="Tahu bila anda di puncak.">Know when you're on top.</b><span data-ms="Trend harga bertahun-tahun, dan berapa sebenarnya nilai tingkat lebih tinggi.">Years of price trend, and what a higher floor is really worth.</span></p></li><li><p><b data-ms="Jam pajakan anda.">The clock on your lease.</b><span data-ms="Berapa tahun lagi berbaki, dan fakta tentang blok anda.">How many years are left, and the facts on your block.</span></p></li><li><p><b data-ms="Terus ke WhatsApp anda.">Straight to your WhatsApp.</b><span data-ms="Tak perlu tunggu, tak perlu kejar.">No waiting, no chasing.</span></p></li></ul><figure class="sample"><img src="/img/sample-report.webp" alt="Sample of the home report, blurred" width="782" height="763" loading="lazy" decoding="async"><figcaption data-ms="Contoh laporan">Sample report</figcaption></figure></div></div>
       <div class="card" id="check" aria-live="polite">
         <div id="wiz">
           <div class="wiz-top">
