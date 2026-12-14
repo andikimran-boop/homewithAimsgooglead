@@ -483,6 +483,18 @@ footer b,footer a{color:var(--on-dark)}
 .vids{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:899px){.vids{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.vids{grid-template-columns:none}}
+
+/* mobile: price blocks as a side-swipe row (Andik 14 Dec) */
+.swipe-hint{display:none}
+@media (max-width:600px){
+  .blocks{display:grid;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-18px;padding:0 18px 8px;scroll-padding-inline:18px;-webkit-overflow-scrolling:touch}
+  .blocks .blk{scroll-snap-align:start}
+  .blocks .blk h3{font-size:22px}
+  .blocks .row{grid-template-columns:58px 1fr;row-gap:0}
+  .blocks .row b{white-space:nowrap}
+  .blocks .row small{grid-column:2}
+  .swipe-hint{display:block;font-size:13.5px;font-weight:700;color:var(--terra);margin:-14px 0 12px}
+}
 </style>
 </head>
 <body>
@@ -604,6 +616,7 @@ footer b,footer a{color:var(--on-dark)}
         <h2 data-ms="Apa yang jiran anda dapat tahun ini">What your neighbours sold for this year</h2>
         <p data-ms="Ini blok yang lebih baru (pajakan dari 2010) di Punggol dan Sengkang. Dua flat di blok yang sama boleh berbeza puluhan ribu, ikut tingkat, arah dan keadaan. Sebab itu kami semak flat anda sendiri, bukan purata.">These are newer blocks (leases from 2010) in Punggol and Sengkang. Two flats in the same block can differ by tens of thousands, depending on floor, facing and condition. That's why we look at your flat, not an average.</p>
       </div>
+      <p class="swipe-hint" data-ms="Leret untuk lihat 8 blok →">Swipe to see all 8 blocks →</p>
       <div class="blocks" id="blocks"></div>
       <p class="source" data-ms="Sumber: data harga jualan semula flat HDB di data.gov.sg, permohonan berdaftar Dis 2025 hingga Nov 2026. Bilangan dalam kurungan ialah jumlah jualan. Ini harga lepas, bukan penilaian.">Source: HDB resale flat prices on data.gov.sg, registered Dec 2025 to Nov 2026. Numbers in brackets are how many sold. These are past prices, not a valuation.</p>
       <div class="cta-row"><a class="btn" href="#check" data-ms="Semak harga flat saya">Check my flat's price</a></div>
