@@ -495,6 +495,12 @@ footer b,footer a{color:var(--on-dark)}
   .blocks .row small{grid-column:2}
   .swipe-hint{display:block;font-size:13.5px;font-weight:700;color:var(--terra);margin:-14px 0 12px}
 }
+
+.vids{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.vid figcaption{font-size:16px;font-weight:800}
+.vid figcaption small{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--terra)}
+@media (max-width:899px){.vids{grid-template-columns:1fr 1fr!important}}
+@media (max-width:600px){.vids{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:min(78vw,320px)}}
 </style>
 </head>
 <body>
@@ -658,16 +664,20 @@ footer b,footer a{color:var(--on-dark)}
       </div>
       <div class="vids" id="vids">
         <figure class="vid">
-          <button class="vbox" type="button" data-yt="avTZy2KYlcc" aria-label="Play: How to plan for a comfortable life for your family"><img src="https://i.ytimg.com/vi/avTZy2KYlcc/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span></button>
-          <figcaption><small data-ms="Video">Video</small>How to plan for a comfortable life for your family</figcaption>
+          <button class="vbox" type="button" data-yt="eGR3yy6DjXQ" aria-label="Play: Azhar &amp; Hafizah, Upgraders"><img src="https://i.ytimg.com/vi/eGR3yy6DjXQ/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span></button>
+          <figcaption><small data-ms="Naik taraf">Upgraders</small>Azhar &amp; Hafizah</figcaption>
         </figure>
         <figure class="vid">
-          <button class="vbox" type="button" data-yt="4WSISVci6-c" aria-label="Play: Helping families decide clearly, not emotionally"><img src="https://i.ytimg.com/vi/4WSISVci6-c/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span></button>
-          <figcaption><small data-ms="Video">Video</small>Helping families decide clearly, not emotionally</figcaption>
+          <button class="vbox" type="button" data-yt="avTZy2KYlcc" aria-label="Play: Faiz &amp; Mizah, Upgraders"><img src="https://i.ytimg.com/vi/avTZy2KYlcc/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span></button>
+          <figcaption><small data-ms="Naik taraf">Upgraders</small>Faiz &amp; Mizah</figcaption>
         </figure>
         <figure class="vid">
-          <button class="vbox" type="button" data-yt="PPS65KrOp84" aria-label="Play: Right-size tanpa tersangkut CPF dan timeline HDB"><img src="https://i.ytimg.com/vi/PPS65KrOp84/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span></button>
-          <figcaption><small data-ms="Video (BM)">Video (BM)</small>Right-size: pindah tanpa tersangkut CPF &amp; timeline HDB</figcaption>
+          <button class="vbox" type="button" data-yt="B9qhPIzvHSk" aria-label="Play: Habib &amp; Nabilah, First-time buyers"><img src="https://i.ytimg.com/vi/B9qhPIzvHSk/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span></button>
+          <figcaption><small data-ms="Pembeli kali pertama">First-time buyers</small>Habib &amp; Nabilah</figcaption>
+        </figure>
+        <figure class="vid">
+          <button class="vbox" type="button" data-yt="py-YhrtGXfk" aria-label="Play: Cik Hafiz &amp; Cik Mira, Rightsizers"><img src="https://i.ytimg.com/vi/py-YhrtGXfk/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span></button>
+          <figcaption><small data-ms="Right-size">Rightsizers</small>Cik Hafiz &amp; Cik Mira</figcaption>
         </figure>
       </div>
       <div class="cta-row"><a class="btn" href="#check" data-ms="Semak harga flat saya">Check my flat's price</a></div>
