@@ -633,6 +633,28 @@ footer b,footer a{color:var(--on-dark)}
 
 .inr-grid .sample{order:-1;margin:0 auto 4px}
 
+
+/* trust strip, sticky CTA, price nudge, meet lead (Andik 14 Dec) */
+.hero .card{order:1}.trustbar{order:2}.inreport{order:3}
+.trustbar{display:grid;gap:12px;justify-items:center;text-align:center}
+.tb-line{margin:0;font-size:15px;color:var(--muted);font-weight:600}
+.tb-line b{color:var(--ink)}
+.tb-stars{color:#E8A317;letter-spacing:.06em}
+.tb-quote{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;max-width:600px;width:100%;text-align:left}
+.tb-quote blockquote{margin:6px 0 8px;font-size:15.5px;line-height:1.5;color:var(--ink)}
+.tb-quote figcaption{font-size:14px;color:var(--muted)}
+.tb-quote figcaption b{color:var(--ink)}
+.nudge{margin:14px 0 0;font-weight:600;color:var(--ink)}
+.nudge a{color:var(--terra);font-weight:800;text-decoration:none;white-space:nowrap}
+.nudge a:hover{text-decoration:underline}
+.meet .intro.lead{color:var(--ink);font-weight:800;font-size:20px}
+.sticky-cta{display:none}
+@media (max-width:719px){
+  .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);border-top:1px solid var(--line);box-shadow:0 -8px 24px -16px rgba(21,36,31,.35);transform:translateY(110%);transition:transform .25s ease}
+  .sticky-cta.on{transform:none}
+  .sticky-cta .btn{display:flex;width:100%;min-height:50px;align-items:center;justify-content:center;animation:none}
+  footer{padding-bottom:90px}
+}
 </style>
 </head>
 <body>
@@ -740,6 +762,15 @@ footer b,footer a{color:var(--on-dark)}
           </div>
         </div>
       </div>
+
+      <div class="trustbar">
+        <p class="tb-line"><span class="tb-stars" aria-hidden="true">★</span> <b>5.0</b> · <span data-ms="65+ ulasan Google">65+ Google reviews</span> · <span data-ms="100+ keluarga sejak 2019">100+ families since 2019</span> · PropNex</p>
+        <figure class="tb-quote">
+          <span class="tb-stars" aria-label="5 stars">★★★★★</span>
+          <blockquote>“Working with Andik made our dual transaction of selling and buying a home a remarkably positive experience… thoughtful guidance without ever being pushy.”</blockquote>
+          <figcaption><b>Wan</b> · <span data-ms="Jual dan beli">Sold and bought</span></figcaption>
+        </figure>
+      </div>
     </div>
   </div>
 
@@ -761,6 +792,7 @@ footer b,footer a{color:var(--on-dark)}
       <p class="swipe-hint" data-ms="Leret untuk lihat 8 blok →">Swipe to see all 8 blocks →</p>
       <div class="blocks" id="blocks"></div>
       <p class="source" data-ms="Sumber: data harga jualan semula flat HDB di data.gov.sg, permohonan berdaftar Dis 2025 hingga Nov 2026. Bilangan dalam kurungan ialah jumlah jualan. Ini harga lepas, bukan penilaian.">Source: HDB resale flat prices on data.gov.sg, registered Dec 2025 to Nov 2026. Numbers in brackets are how many sold. These are past prices, not a valuation.</p>
+      <p class="nudge"><span data-ms="Tingkat dan saiz flat anda boleh ubah harga ini sebanyak $50k atau lebih.">Your floor and size can swing this by $50k+.</span> <a href="#check" data-ms="Dapatkan anggaran harga flat anda →">Get your flat's estimated price →</a></p>
       <div class="cta-row"><a class="btn" href="#check" data-ms="Semak harga flat saya">Check my flat's price</a></div>
     </div>
   </section>
@@ -836,9 +868,9 @@ footer b,footer a{color:var(--on-dark)}
       <div>
         <p class="eyebrow" data-ms="Kenali perunding anda">Meet your consultants</p>
         <h2 data-ms="Hai, kami &lt;span class=&quot;hl&quot;&gt;Andik &amp;amp; Mirta&lt;/span&gt;">Hi, we're <span class="hl">Andik &amp; Mirta</span></h2>
-        <p class="intro" data-ms="Kami bantu keluarga HDB naik taraf tanpa menyesakkan wang tunai.">We help HDB families upgrade without stretching their cash.</p>
-        <p class="intro" data-ms="Selama bertahun-tahun, ada dua perkara yang terlalu kerap kami lihat. Ada keluarga yang tinggal terlalu lama di flat yang semakin tua, sampai pembeli makin kurang dan susah nak jual bila bersara. Ada pula yang lompat ke rumah lebih besar, kemudian menyesal dua tahun kemudian sebab ansuran terlalu berat.">Over the years we've seen two things happen too often. Some families stay too long in an ageing flat, until the buyer pool shrinks and it's hard to sell at retirement. Others jump to a bigger home and regret it two years later because the instalments are too heavy.</p>
-        <p class="intro" data-ms="Kedua-duanya berakhir sama: tertekan bila usia meningkat, dan kadang-kadang jadi beban kepada anak-anak. Itulah satu perkara yang setiap ibu bapa yang kami jumpa kata mereka tak mahu.">Both end the same way: stress when we're older, and sometimes becoming a burden to our children. That's the one thing every parent we meet tells us they don't want.</p>
+        <p class="intro lead" data-ms="Kami jual flat anda dengan betul, kemudian rancang langkah seterusnya.">We sell your flat right, then plan your next move.</p>
+        <p class="intro" data-ms="Kami tetapkan harga dari jualan sebenar di blok anda, pasarkan kepada pembeli yang sesuai, dan uruskan proses HDB dari tawaran hingga selesai.">We price your flat from real sales in your block, market it to the right buyers, and take care of the HDB process from offer to completion.</p>
+        <p class="intro" data-ms="Kemudian kami rancang rumah seterusnya dengan SAFE Upgrading Plan kami: hasil jualan membiayainya, simpanan diasingkan dahulu, empat tahun ansuran dilindungi, dan tetap selamat walaupun kadar faedah naik.">Then we plan your next home with our SAFE Upgrading Plan: the Sale pays for it, cash is set Aside first, Four years of instalments are covered, and it still works Even if rates rise.</p>
         <p class="intro" data-ms="Kami sendiri pernah buat langkah ini, dari BTO 3-bilik ke kondo, jadi kami faham betapa besarnya keputusan ini.">We've made the jump ourselves, from a 3-room BTO to a condo, so we know how big this decision feels.</p>
         <div class="people">
           <div class="person"><b>Andik Imran</b><span>Associate Group Director, PropNex · CEA R061801F</span><p data-ms="Ejen sejak 2019, penjual terbaik setiap tahun sejak itu. Pencipta SAFE Upgrading Plan.">Agent since 2019, top producer every year since. Creator of the SAFE Upgrading Plan.</p></div>
@@ -1114,7 +1146,7 @@ footer b,footer a{color:var(--on-dark)}
     hideFrom(["st-kind","st-type","st-unit","st-name","st-mobile"]);
     // Address is looked up after the lead submits (OneMap now needs a server-side token).
     $("found").hidden = true;
-    show("st-kind");
+    setKind("HDB");
   }
   $("findBtn").addEventListener("click", lookup);
   $("postal").addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); lookup(); } });
@@ -1216,5 +1248,14 @@ footer b,footer a{color:var(--on-dark)}
 })();
 </script>
 
+<div class="sticky-cta" id="stickyCta" aria-hidden="true"><a class="btn" href="#check" tabindex="-1" data-ms="Semak harga flat saya">Check my flat's price</a></div>
+<script>
+(function(){
+  var bar=document.getElementById("stickyCta"), card=document.getElementById("check"), cardIn=true;
+  function upd(){ var done=!document.getElementById("thanks").hidden; var on=!cardIn && !done; bar.classList.toggle("on",on); bar.setAttribute("aria-hidden",String(!on)); bar.querySelector("a").tabIndex=on?0:-1; }
+  if ("IntersectionObserver" in window){ new IntersectionObserver(function(e){ cardIn=e[0].isIntersecting; upd(); },{threshold:0.15}).observe(card); }
+  else { cardIn=false; upd(); }
+})();
+</script>
 </body>
 </html>
