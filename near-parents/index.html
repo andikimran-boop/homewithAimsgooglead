@@ -301,142 +301,15 @@ footer p+p{margin-top:6px}
   body{padding-bottom:0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
-
-/* simple valuation page (11 Dec 2026) */
-.inreport{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 26px 22px}
-.inreport ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
-.inreport li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:16.5px;line-height:1.45;font-weight:500}
-.inreport li::before{content:"✓";width:22px;height:22px;border-radius:50%;background:#FBEFE9;color:var(--terra);display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:1px}
-.inreport .who{display:flex;gap:12px;align-items:center;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
-.inreport .who img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:center 25%}
-.inreport .who b{display:block}.inreport .who span{font-size:14px;color:var(--muted)}
-@media (max-width:899px){.inreport{order:2}.hero .card{order:1}}
-/* thank-you countdown (11 Dec 2026) */
-.next-plan{margin-top:6px;padding:16px;border-radius:14px;background:var(--cream);display:grid;gap:8px;justify-items:center;width:100%}
-.next-plan p{color:var(--ink)!important;font-weight:600}
-.next-plan .count{font-size:15px;color:var(--muted)!important;font-weight:500}
-.next-plan .count b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--terra);color:#fff;font-weight:800;margin-left:4px}
-.next-plan .btn{margin-top:4px}
-.stay{background:none;border:0;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:14px;cursor:pointer}
-/* FAQ spacing */
-#faq{padding-top:64px!important}
-#faq .sec-head{margin-bottom:12px}
-#faq details{padding-block:20px}
-#faq summary{line-height:1.4}
-#faq details p{margin-top:12px;line-height:1.6}
-/* ===== Plan-page look (11 Dec 2026): bold sans headlines, terra pills, cream hero, dark bands ===== */
-:root{--cream:#F6F2EA;--paper:#fff;--line:#E6DFD2;--muted:#5E6762;--gold:#C9A04B;--terra-d:#A9461F;--tint:#EEF4F2}
-body{background:#fff;font-size:17px;line-height:1.6}
-h1,h2,h3,.qt,.logo b,.tagline,.story .sig,.thanks .sig,footer .tl,.range,.blk h3,.ph .bn,.card-photo .ph-fallback,.avatar-fallback{font-family:var(--sans)!important}
-h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.025em}
-.wrap{max-width:1140px}
-.topbar{background:var(--forest);color:var(--on-dark);text-align:center;font-size:13.5px;font-weight:700;letter-spacing:.02em;padding:9px 16px}
-.topbar span{color:var(--gold)}
-.topbar .short{display:none}
-@media (max-width:600px){.topbar .long{display:none}.topbar .short{display:inline}.topbar{font-size:12.5px;padding:7px 12px}}
-header{background:rgba(255,255,255,.96)}
-header .wrap{min-height:66px}
-.logo{flex-direction:column;align-items:flex-start;gap:0;line-height:1.05}
-.logo b{font-size:19px;font-weight:800;letter-spacing:-.02em}
-.logo span{font-size:10.5px;font-weight:700;letter-spacing:.16em;margin-top:3px}
-.hcta b{font-size:15px}
-.hbtn{display:inline-flex;align-items:center;min-height:42px;padding:0 20px;border-radius:999px;background:var(--terra);color:#fff;font-size:15px;font-weight:800;text-decoration:none;white-space:nowrap}
-.hbtn:hover{background:var(--terra-d)}
-@media (max-width:719px){.hbtn{display:none}}
-.lang{background:#fff}
-/* hero */
-.hero{background:var(--cream)}
-.hero .wrap{grid-template-columns:minmax(0,400px) minmax(0,460px);justify-content:center;gap:36px;padding-block:40px 56px}
-.hero-head{grid-column:1/-1;text-align:center;max-width:880px;margin:0 auto}
-.hero-head .eyebrow{color:var(--terra);letter-spacing:.12em}
-.hero h1{font-size:clamp(34px,5.4vw,60px);margin-top:10px}
-.hero h1 em{font-style:normal;color:var(--terra)}
-.tagline{font-size:clamp(17px,1.9vw,19.5px);font-weight:500;color:var(--muted);margin:14px auto 0;max-width:36em}
-.tagline i{display:inline;font-style:normal;font-size:inherit;color:inherit}
-.tagline i::before{content:" "}
-.trust{justify-content:center;margin-top:16px}
-.trust p{font-size:15px}
-.stars{color:#E8A317}
-.hero-photo{margin:0;position:relative;border-radius:20px;overflow:hidden;background:var(--teal);aspect-ratio:4/5;box-shadow:0 24px 50px -28px rgba(21,36,31,.45)}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
-.hero-photo figcaption{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(21,36,31,.82);color:var(--on-dark);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.4}
-.hero-photo figcaption b{display:block;font-size:16px;color:#fff}
-.card{background:#fff;border-color:var(--line);border-radius:20px}
-.wiz-top h2,.card h2{font-size:26px}
-.qt{font-size:22px;font-weight:800;letter-spacing:-.015em}
-.btn{border-radius:999px;font-weight:800;box-shadow:0 14px 28px -12px rgba(196,85,47,.65)}
-.btn:hover{filter:none;background:var(--terra-d)}
-.btn.wa{box-shadow:none}.btn.wa:hover{background:#18763F}
-.btn.ghost{box-shadow:none}
-.row-in .btn.go{border-radius:14px;box-shadow:none}
-.opt:hover,.opt[aria-pressed="true"]{border-color:var(--terra);background:#FBEFE9;color:var(--terra-d)}
-input.big:focus,.field input:focus,.phone:focus-within{border-color:var(--terra)}
-.thanks .tick{background:#FBEFE9;color:var(--terra)}
-.thanks h2{font-size:30px}
-.thanks .sig,.story .sig{font-weight:800;color:var(--terra);font-size:20px}
-@media (max-width:899px){
-  .hero .wrap{grid-template-columns:1fr;gap:18px;padding-block:22px 40px}
-  .hero-photo{display:none}
-  .hero h1{font-size:clamp(32px,9vw,44px)}
-}
-/* proof + contrast + close (from the plan page) */
-.proof{padding:56px 0 0;text-align:center}
-.proof h2{font-size:clamp(26px,3.4vw,36px)}
-.proof p{color:var(--muted);margin-top:8px}
-.hl{color:var(--terra)}
-.families{margin-top:24px;display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
-.families figure{margin:0;grid-column:span 3;height:300px;border-radius:14px;overflow:hidden;background:var(--line)}
-.families figure.w{grid-column:span 6}
-.families img{width:100%;height:100%;object-fit:cover}
-@media (max-width:760px){.families{grid-template-columns:1fr 1fr;gap:8px}.families figure,.families figure.w{grid-column:span 1;height:210px}}
-.contrast{background:var(--forest);color:var(--on-dark);padding:64px 0;margin-top:56px}
-.contrast .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.contrast h2{font-size:clamp(30px,4.4vw,48px)}
-.contrast h2 s{color:var(--on-dark-muted);text-decoration-color:var(--terra);text-decoration-thickness:3px;font-weight:700}
-.contrast h2 em{font-style:normal;color:var(--gold)}
-.contrast p{color:var(--on-dark-muted);font-size:18px}
-.contrast p+p{margin-top:12px}
-.contrast .who{color:var(--on-dark);font-weight:700}
-@media (max-width:899px){.contrast .wrap{grid-template-columns:1fr;gap:20px}.contrast{padding:52px 0;margin-top:44px}}
-.prices{background:#fff;color:var(--ink);padding-top:64px}
-.prices .eyebrow{color:var(--terra)}
-.prices .sec-head p,.prices .source{color:var(--muted)}
-.blk{background:var(--cream);border-color:var(--line)}
-.blk-town{color:var(--terra)}
-.lease{border-color:var(--line);color:var(--muted)}
-.rows{border-top-color:var(--line)}
-.row span:first-child,.row small{color:var(--muted)}
-.eyebrow{color:var(--terra)}
-.sec-head h2{font-size:clamp(28px,4vw,42px)}
-#story{background:var(--cream)}
-.story .ph-box{border-color:#fff}
-.paths b{color:var(--terra)}
-.sold article,.rev{background:#fff}
-.vid figcaption small{color:var(--terra)}
-#faq{background:#fff}
-.close{background:var(--forest);color:var(--on-dark);text-align:center;padding:72px 0}
-.close .hl{color:var(--gold)}
-.close h2{font-size:clamp(30px,4.6vw,50px);max-width:16em;margin-inline:auto}
-.close p{color:var(--on-dark-muted);margin:14px auto 0;max-width:34em;font-size:18px}
-.close .btn{width:auto;padding:0 30px;margin-top:26px;min-height:56px}
-.close .sign{margin-top:22px;color:var(--gold);font-weight:700}
-footer{background:#0F1A16;color:#93A098;border-top:0;padding:34px 0 30px}
-footer .tl{font-weight:800;color:var(--on-dark)}
-footer b,footer a{color:var(--on-dark)}
-/* desktop: hero, then form, then what's in the report, one column (Andik 12 Dec) */
-.hero .wrap{grid-template-columns:minmax(0,600px)!important;justify-content:center}
-.hero .card{order:1}
-.inreport{order:2}
 </style>
 </head>
 <body>
-<div class="topbar" data-ms="<b class=&quot;long&quot;>Laporan flat percuma</b><b class=&quot;short&quot;>Laporan percuma</b> <span>·</span> Jualan terkini di blok anda <span>·</span> Tiada kewajipan"><b class="long">Free flat report</b><b class="short">Free report</b> <span>·</span> Recent sales in your block <span>·</span> No obligation</div>
+
 <header>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Homes with AIMS"><b>Homes with AIMS</b><span>PropNex</span></a>
     <div class="hright">
       <p class="hcta"><span data-ms="Ada soalan?">Questions?</span> <b class="num"><span aria-hidden="true">📞</span> 8736 8736</b></p>
-      <a class="hbtn" href="#check" data-ms="Semak harga flat saya">Check my flat's price</a>
       <div class="lang" role="group" aria-label="Language / Bahasa">
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" data-lang="ms" aria-pressed="false">BM</button>
@@ -448,21 +321,24 @@ footer b,footer a{color:var(--on-dark)}
 <main id="top">
   <div class="hero">
     <div class="wrap">
-      <div class="hero-head">
+      <div>
         <p class="eyebrow" data-ms="Untuk pemilik HDB yang baru cukup MOP">For HDB owners who just hit MOP</p>
         <h1 data-ms="Pindah dekat ibu bapa, ke <em>rumah lebih besar</em>, dengan geran sehingga $30k.">Move near your parents, into a <em>bigger home</em>, with up to $30k in grants.</h1>
         <p class="tagline">Your home, in the right hands.<i>Aimed at what's best for your family.</i></p>
         <div class="trust">
-          <p><span class="stars" aria-hidden="true">★★★★★</span> <span data-ms="65+ ulasan Google">65+ Google reviews</span></p>
+          <p><b>Andik &amp; Mirta</b> · <span data-ms="CEA R061801F · R070524E">CEA R061801F · R070524E</span><br><span class="stars" aria-hidden="true">★★★★★</span> <span data-ms="65+ ulasan Google">65+ Google reviews</span></p>
         </div>
       </div>
 
-      <div class="inreport"><p class="eyebrow" data-ms="Apa dalam laporan anda">What's in your report</p><ul><li data-ms="Harga indikatif untuk flat anda, ikut tingkat dan saiz">Indicative price for your flat, adjusted for floor and size</li><li data-ms="Setiap jualan terkini di blok anda sendiri, dengan tingkat dan harga">Every recent sale in your own block, with floor and price</li><li data-ms="Jualan di jalan anda dalam 12 bulan lepas: terendah, tengah, tertinggi">Sales on your street in the last 12 months: lowest, middle, highest</li><li data-ms="Peta 4 km di sekitar rumah ibu bapa anda, dan geran yang mungkin anda dapat">A 4 km map around your parents' home, and the grant you may get</li><li data-ms="Flat yang dijual dekat ibu bapa anda, dan had pinjaman HDB dan bank">Flats sold near your parents, and your HDB and bank loan limits</li><li data-ms="Dihantar kepada anda di WhatsApp">Sent to you on WhatsApp</li></ul></div>
       <div class="card" id="check" aria-live="polite">
         <div id="wiz">
           <div class="wiz-top">
             <h2 data-ms="Langkah pertama: berapa nilai flat anda?">Step one: what's your flat worth?</h2>
-            <p class="sub" data-ms="Percuma · Tiada kewajipan untuk melantik kami">Free · No obligation to list with us</p>
+            <ul class="stack" id="stack">
+              <li data-ms="Jualan terkini di blok anda, dihantar di WhatsApp">Recent sales in your own block, sent on WhatsApp</li>
+              <li data-ms="Kemudian: geran, pinjaman dan jadual untuk pindah sekali">Then: grant, loan and timeline to move once</li>
+              <li data-ms="Tiada kewajipan untuk melantik kami">No obligation to list with us</li>
+            </ul>
           </div>
 
           <form id="form" novalidate>
@@ -525,31 +401,108 @@ footer b,footer a{color:var(--on-dark)}
         <div id="thanks" class="thanks" hidden>
           <div class="tick" aria-hidden="true">✓</div>
           <h2 id="tyTitle"></h2>
-          <p data-ms="Kami akan WhatsApp anda dari &lt;strong&gt;8736 8736&lt;/strong&gt; untuk sahkan alamat anda. Tekan &lt;strong&gt;Yes, correct&lt;/strong&gt; dan laporan anda sampai dalam beberapa minit.">We'll WhatsApp you from <strong>8736 8736</strong> to confirm your address. Tap <strong>Yes, correct</strong> and your report arrives within a few minutes.</p>
-          <div class="next-plan">
-            <p data-ms="Sementara menunggu, ini cara kami bantu keluarga merancang langkah seterusnya.">While you wait, here's how we help families plan their next move.</p>
-            <p class="count" aria-live="polite"><span data-ms="Membawa anda ke sana dalam">Taking you there in</span> <b id="cd">5</b></p>
-            <a class="btn" id="goPlan" href="https://plan.homeswithaims.com/?from=valuation" data-ms="Pergi sekarang">Go now</a>
-            <button type="button" class="stay" id="stayHere" data-ms="Kekal di halaman ini">Stay on this page</button>
-          </div>
+          <p data-ms="Laporan anda akan sampai dalam masa lebih kurang 30 minit di WhatsApp daripada &lt;strong&gt;8568 5643&lt;/strong&gt;. Andik mungkin telefon anda sebelum itu daripada &lt;strong&gt;8736 8736&lt;/strong&gt;. Simpan kedua-dua nombor supaya anda tahu ia daripada kami.">Your report arrives in about 30 minutes on WhatsApp from <strong>8568 5643</strong>. Andik may call you before then from <strong>8736 8736</strong>. Save both numbers so you know it's us.</p>
+          <p data-ms="Nak bincang terus sekarang?">Want to talk it through now?</p>
+          <a class="btn wa" id="bookBtn" href="https://wa.me/6587368736?text=Hi%20Andik%2C%20I%20have%20received%20my%20valuation%20report%20and%20would%20like%20to%20book%20an%20appointment%20with%20you." target="_blank" rel="noopener" data-ms="Buat temujanji dengan Andik">Book a chat with Andik</a>
+          <p class="fine" data-ms="Tak terima laporan? &lt;a href=&quot;https://wa.me/6587368736&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;WhatsApp Andik di sini&lt;/a&gt;">Didn't get it? <a href="https://wa.me/6587368736" target="_blank" rel="noopener">WhatsApp Andik here</a></p>
+          <p class="sig">Andik &amp; Mirta</p>
         </div>
       </div>
     </div>
   </div>
 
-    
-  
-  
+  <section class="prices" id="prices">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-ms="Harga sebenar · 12 bulan lepas">Real prices · last 12 months</p>
+        <h2 data-ms="Apa yang jiran anda dapat tahun ini">What your neighbours sold for this year</h2>
+        <p data-ms="Ini blok yang lebih baru (pajakan dari 2010) di kawasan Timur dan Timur Laut. Dua flat di blok yang sama boleh berbeza puluhan ribu, ikut tingkat, arah dan keadaan. Sebab itu kami semak flat anda sendiri, bukan purata.">These are newer blocks (leases from 2010) in the East and North-East. Two flats in the same block can differ by tens of thousands, depending on floor, facing and condition. That's why we look at your flat, not an average.</p>
+      </div>
+      <div class="blocks" id="blocks"></div>
+      <p class="source" data-ms="Sumber: data harga jualan semula flat HDB di data.gov.sg. Blok Timur: permohonan berdaftar Dis 2025 hingga Nov 2026. Blok Timur Laut: Nov 2025 hingga Okt 2026. Bilangan dalam kurungan ialah jumlah jualan. Ini harga lepas, bukan penilaian.">Source: HDB resale flat prices on data.gov.sg. East blocks: registered Dec 2025 to Nov 2026. North-East blocks: Nov 2025 to Oct 2026. Numbers in brackets are how many sold. These are past prices, not a valuation.</p>
+      <a class="btn" href="#check" data-ms="Semak harga flat saya">Check my flat's price</a>
+    </div>
+  </section>
 
-  
+  <section id="story">
+    <div class="wrap story">
+      <div class="ph-box"><img src="/img/andik-mirta.webp" alt="Andik and Mirta" width="440" height="440" loading="lazy" decoding="async" onerror="this.remove()"></div>
+      <div>
+        <p class="eyebrow" data-ms="Kisah kami">Our story</p>
+        <h2 data-ms="Kenapa saya dan Mirta buat kerja ini">Why Mirta and I do this</h2>
+        <p data-ms="Kami mahu semua kawan dan keluarga kami, dan semua orang dalam masyarakat kita, naik taraf rumah dengan selamat.">We want all our friends and family, and everyone in our community, to upgrade safely.</p>
+        <p data-ms="Selama bertahun-tahun, ada dua perkara yang terlalu kerap kami lihat. Ada keluarga yang tinggal terlalu lama di flat yang semakin tua, sampai pembeli makin kurang dan susah nak jual bila bersara. Ada pula yang lompat ke rumah lebih besar, kemudian menyesal dua tahun kemudian sebab ansuran terlalu berat.">Over the years we've seen two things happen too often. Some families stay too long in an ageing flat, until the buyer pool shrinks and it's hard to sell at retirement. Others jump to a bigger home and regret it two years later because the instalments are too heavy.</p>
+        <p data-ms="Kedua-duanya berakhir sama: tertekan bila usia meningkat, dan kadang-kadang jadi beban kepada anak-anak. Itulah satu perkara yang setiap ibu bapa yang kami jumpa kata mereka tak mahu.">Both end the same way: stress when we're older, and sometimes becoming a burden to our children. That's the one thing every parent we meet tells us they don't want.</p>
+        <p data-ms="Kami sendiri pernah buat langkah ini, dari BTO 3-bilik ke kondo, jadi kami faham betapa besarnya keputusan ini.">We've made the jump ourselves, from a 3-room BTO to a condo, so we know how big this decision feels.</p>
+        <ul class="paths">
+          <li><b data-ms="Naik taraf">Upgrading</b><span data-ms="Kami guna rangka kerja khas kami, SAFE.">We use our signature framework, SAFE.</span></li>
+          <li><b data-ms="Right-size">Rightsizing</b><span data-ms="Kami rancang supaya rumah seterusnya dibayar penuh, Akaun Persaraan (RA) anda diisi penuh, dan masih ada wang tunai yang selesa untuk persaraan.">We plan for a fully paid next home, a fully funded Retirement Account (RA), and a sizeable sum of cash on hand for retirement.</span></li>
+          <li><b data-ms="Di tengah-tengah">In between</b><span data-ms="Kami guna rangka kerja khas kami, Property Recycling.">We use our signature framework, Property Recycling.</span></li>
+        </ul>
+        <p data-ms="Semuanya supaya rumah anda terus menjadi aset pada tahun-tahun mendatang.">All so that your home stays an asset in the years ahead.</p>
+        <p class="sig">Andik</p>
+      </div>
+    </div>
+  </section>
 
-  
+  <section id="sold">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-ms="Baru dijual oleh kami">Recently sold by us</p>
+        <h2 data-ms="Rumah yang kami jual di Timur dan Timur Laut">Homes we've sold in the East and North-East</h2>
+      </div>
+      <div class="sold" id="soldList" tabindex="0" role="region" aria-label="Homes we have sold"></div>
 
-  <div hidden><div id="blocks"></div><div id="soldList"></div></div>
+      <div class="sec-head sub">
+        <h2 data-ms="Apa kata mereka tentang kami">What people say about us</h2>
+      </div>
+      <div class="reviews">
+        <figure class="rev">
+          <span class="stars" aria-label="5 stars">★★★★★</span>
+          <blockquote>“Your attention to detail, responsiveness and dedication made our experience smooth and stress-free!!”</blockquote>
+          <figcaption><b>Diyana</b> · <span data-ms="Jual 4-bilik, Punggol">Sold a 4-room, Punggol</span></figcaption>
+        </figure>
+        <figure class="rev">
+          <span class="stars" aria-label="5 stars">★★★★★</span>
+          <blockquote>“Andik was extremely helpful, open, transparent, and reliable through the whole process.”</blockquote>
+          <figcaption><b>Shina</b> · <span data-ms="Jual 4-bilik, Punggol">Sold a 4-room, Punggol</span></figcaption>
+        </figure>
+        <figure class="rev">
+          <span class="stars" aria-label="5 stars">★★★★★</span>
+          <blockquote>“Andik was effective in protecting my interests as his client… I felt safe with him handling my real estate transaction.”</blockquote>
+          <figcaption><b>Nabil</b> · <span data-ms="Jual 4-bilik, Punggol">Sold a 4-room, Punggol</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="sec-head sub">
+        <h2 data-ms="Testimoni daripada pelanggan yang gembira">Testimonials from happy clients</h2>
+      </div>
+      <div class="vids" id="vids">
+        <figure class="vid short">
+          <button class="vbox" type="button" data-yt="N0Gbht4hh9E" aria-label="Play: First-time HDB buyer Fikry's testimonial"><img src="https://i.ytimg.com/vi/N0Gbht4hh9E/hq2.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span></button>
+          <figcaption><small data-ms="Kisah pelanggan">Client story</small>Fikry, <span data-ms="pembeli HDB kali pertama">first-time HDB buyer</span></figcaption>
+        </figure>
+        <figure class="vid">
+          <button class="vbox" type="button" data-yt="avTZy2KYlcc" aria-label="Play: How to plan for a comfortable life for your family"><img src="https://i.ytimg.com/vi/avTZy2KYlcc/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span></button>
+          <figcaption><small data-ms="Video">Video</small>How to plan for a comfortable life for your family</figcaption>
+        </figure>
+        <figure class="vid">
+          <button class="vbox" type="button" data-yt="4WSISVci6-c" aria-label="Play: Helping families decide clearly, not emotionally"><img src="https://i.ytimg.com/vi/4WSISVci6-c/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span></button>
+          <figcaption><small data-ms="Video">Video</small>Helping families decide clearly, not emotionally</figcaption>
+        </figure>
+        <figure class="vid">
+          <button class="vbox" type="button" data-yt="PPS65KrOp84" aria-label="Play: Right-size tanpa tersangkut CPF dan timeline HDB"><img src="https://i.ytimg.com/vi/PPS65KrOp84/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span></button>
+          <figcaption><small data-ms="Video (BM)">Video (BM)</small>Right-size: pindah tanpa tersangkut CPF &amp; timeline HDB</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <section id="faq" style="padding-top:0">
     <div class="wrap faq">
       <div class="sec-head">
-        <h2 data-ms="Soalan lazim">Frequently asked questions</h2>
+        <p class="eyebrow" data-ms="Soalan lazim">Questions</p>
+        <h2 data-ms="Sebelum anda bermula">Before you start</h2>
       </div>
       <details>
         <summary data-ms="Adakah ini percuma?">Is this free?</summary>
@@ -571,12 +524,12 @@ footer b,footer a{color:var(--on-dark)}
   </section>
 </main>
 
-  
 <footer>
   <div class="wrap">
     <p class="tl">Your home, in the right hands.<br>Aimed at what's best for your family.</p>
     <p>Andik Imran (CEA R061801F) · Mirta Syazanna (CEA R070524E) · PropNex Realty Pte Ltd (CEA Licence L3008022J)</p>
     <p data-ms="Harga yang dipaparkan ialah transaksi lepas daripada data HDB dan bukan penilaian atau nasihat kewangan.">Prices shown are past HDB transactions and are not a valuation or financial advice.</p>
+    <p>Andik <span class="num">+65 8736 8736</span></p>
   </div>
 </footer>
 
@@ -726,18 +679,6 @@ footer b,footer a{color:var(--on-dark)}
     var i = el.querySelector("input"); if (i && !i.value) setTimeout(function(){ i.focus({preventScroll:true}); }, 120);
   }
   function hideFrom(ids){ ids.forEach(function(id){ $(id).hidden = true; }); }
-  var agentChecked = "";
-  function checkAgent(m){   // true only when the server says the number is a registered agent; any error lets them through
-    return new Promise(function(done){
-      var t = setTimeout(function(){ done(false); }, 2500);
-      try {
-        fetch("/api/agent", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({m: m})})
-          .then(function(r){ return r.ok ? r.json() : {agent: false}; })
-          .then(function(j){ clearTimeout(t); done(!!(j && j.agent)); })
-          .catch(function(){ clearTimeout(t); done(false); });
-      } catch(e){ clearTimeout(t); done(false); }
-    });
-  }
   function fail(msg, el){ var e = $("err"); e.textContent = msg; e.hidden = false; if (el) el.focus(); }
   function clearErr(){ $("err").hidden = true; }
   function digits(v){ return v.replace(/\D/g,""); }
@@ -840,16 +781,6 @@ footer b,footer a{color:var(--on-dark)}
     var L = T[lang];
     var mobile = digits($("mobile").value).replace(/^65(?=\d{8}$)/,"");
     if (!/^[89]\d{7}$/.test(mobile)) { fail(L.errMobile, $("mobile")); return; }
-    // 12 Dec 2026: registered agents can't use the valuation form (checked on the server, /api/agent)
-    if (agentChecked !== mobile) {
-      var form = this;
-      checkAgent(mobile).then(function(isAgent){
-        if (isAgent) { fail(lang === "ms" ? "Halaman ini untuk pemilik rumah. Anda ejen hartanah? WhatsApp Andik di 8736 8736." : "This page is for homeowners. Are you a property agent? WhatsApp Andik at 8736 8736.", $("mobile")); return; }
-        agentChecked = mobile;
-        if (form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event("submit", {cancelable: true}));
-      });
-      return;
-    }
     var typeLabel = st.property === "HDB" ? T.en.hdb[st.unitType] : st.property === "Condo" ? T.en.condo[st.unitType] : T.en.landed[st.unitType];
     var d = {name:$("name").value.trim(), mobile:mobile, postal:st.postal, address:st.address, unit:$("unit").value.trim(),
              property:st.property, unitType:typeLabel || "", area:st.area};
@@ -860,8 +791,7 @@ footer b,footer a{color:var(--on-dark)}
         address: { first_name: d.name.split(" ")[0], postal_code: d.postal || "", country: "SG" }
       });
     } catch(e){}
-    // 11 Dec 2026: no ad conversions for Andik and Mirta's own test submissions (8736 8736, 9710 8150, 9450 8732)
-    if (["87368736","97108150","94508732"].indexOf(mobile) < 0) convert("generate_lead", SEND_TO_FORM);
+    convert("generate_lead", SEND_TO_FORM);
     var stamp = new Date().toLocaleString("en-SG",{timeZone:"Asia/Singapore",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
     if (LEAD_WEBHOOK) {
       var body = new URLSearchParams({
@@ -874,12 +804,6 @@ footer b,footer a{color:var(--on-dark)}
     $("tyTitle").textContent = L.ty(d.name);
     $("wiz").hidden = true; $("thanks").hidden = false;
     $("check").scrollIntoView({block:"start", behavior:"smooth"});
-    try { document.cookie = "aims_lead=" + encodeURIComponent(JSON.stringify({n:d.name, m:mobile})) + ";domain=.homeswithaims.com;path=/;max-age=3600;SameSite=Lax;Secure"; } catch(x){}
-    var left = 5, timer = setInterval(function(){
-      left -= 1; $("cd").textContent = String(Math.max(left, 0));
-      if (left <= 0) { clearInterval(timer); location.href = $("goPlan").href; }
-    }, 1000);
-    $("stayHere").addEventListener("click", function(){ clearInterval(timer); $("stayHere").closest(".next-plan").querySelector(".count").hidden = true; $("stayHere").hidden = true; });
   });
 
   /* ===== Videos: load YouTube only when tapped ===== */
