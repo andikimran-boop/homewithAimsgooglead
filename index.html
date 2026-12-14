@@ -401,7 +401,7 @@ footer p+p{margin-top:6px}
               <label class="qt" for="mobile" data-ms="Nombor WhatsApp anda?">What's your WhatsApp number?</label>
               <div class="phone big"><span>+65</span><input id="mobile" name="mobile" inputmode="numeric" autocomplete="tel-national" placeholder="8123 4567" maxlength="9"></div>
               <button class="btn" type="submit" data-ms="Minta laporan saya">Request my report</button>
-              <p class="fine callnote" data-ms="Supaya tepat untuk tingkat dan keadaan renovasi rumah anda, Andik akan telefon anda sekejap (2 minit). Laporan khas anda menyusul dalam 30 minit.">To make it accurate for your stack and renovation, Andik will give you a quick 2-minute call. Your custom report follows within 30 minutes.</p>
+              <p class="fine callnote" data-ms="Kami akan WhatsApp anda dari 8736 8736 untuk sahkan alamat. Laporan anda menyusul beberapa minit selepas anda tekan Yes.">We'll WhatsApp you from 8736 8736 to confirm your address. Your report follows a few minutes after you tap Yes.</p>
               <p class="fine" data-ms="Dengan menekan Minta laporan saya, anda bersetuju Andik atau Mirta menghubungi anda di WhatsApp tentang permintaan ini, selaras dengan PDPA. Tiada spam.">By tapping Request my report, you agree that Andik or Mirta may contact you on WhatsApp about this request, in line with the PDPA. No spam.</p>
             </div>
             <p class="err" id="err" hidden></p>
@@ -412,7 +412,7 @@ footer p+p{margin-top:6px}
         <div id="thanks" class="thanks" hidden>
           <div class="tick" aria-hidden="true">✓</div>
           <h2 id="tyTitle"></h2>
-          <p data-ms="Laporan anda akan sampai dalam masa lebih kurang 30 minit di WhatsApp daripada &lt;strong&gt;8568 5643&lt;/strong&gt;. Andik mungkin telefon anda sebelum itu daripada &lt;strong&gt;8736 8736&lt;/strong&gt;. Simpan kedua-dua nombor supaya anda tahu ia daripada kami.">Your report arrives in about 30 minutes on WhatsApp from <strong>8568 5643</strong>. Andik may call you before then from <strong>8736 8736</strong>. Save both numbers so you know it's us.</p>
+          <p data-ms="Kami akan WhatsApp anda dari &lt;strong&gt;8736 8736&lt;/strong&gt; untuk sahkan alamat anda. Tekan &lt;strong&gt;Yes, correct&lt;/strong&gt; dan laporan anda sampai dalam beberapa minit.">We'll WhatsApp you from <strong>8736 8736</strong> to confirm your address. Tap <strong>Yes, correct</strong> and your report arrives within a few minutes.</p>
           <p data-ms="Nak bincang terus sekarang?">Want to talk it through now?</p>
           <a class="btn wa" id="bookBtn" href="https://wa.me/6587368736?text=Hi%20Andik%2C%20I%20have%20received%20my%20valuation%20report%20and%20would%20like%20to%20book%20an%20appointment%20with%20you." target="_blank" rel="noopener" data-ms="Buat temujanji dengan Andik">Book a chat with Andik</a>
           <p class="fine" data-ms="Tak terima laporan? &lt;a href=&quot;https://wa.me/6587368736&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;WhatsApp Andik di sini&lt;/a&gt;">Didn't get it? <a href="https://wa.me/6587368736" target="_blank" rel="noopener">WhatsApp Andik here</a></p>
@@ -690,6 +690,18 @@ footer p+p{margin-top:6px}
     var i = el.querySelector("input"); if (i && !i.value) setTimeout(function(){ i.focus({preventScroll:true}); }, 120);
   }
   function hideFrom(ids){ ids.forEach(function(id){ $(id).hidden = true; }); }
+  var agentChecked = "";
+  function checkAgent(m){   // true only when the server says the number is a registered agent; any error lets them through
+    return new Promise(function(done){
+      var t = setTimeout(function(){ done(false); }, 2500);
+      try {
+        fetch("/api/agent", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({m: m})})
+          .then(function(r){ return r.ok ? r.json() : {agent: false}; })
+          .then(function(j){ clearTimeout(t); done(!!(j && j.agent)); })
+          .catch(function(){ clearTimeout(t); done(false); });
+      } catch(e){ clearTimeout(t); done(false); }
+    });
+  }
   function fail(msg, el){ var e = $("err"); e.textContent = msg; e.hidden = false; if (el) el.focus(); }
   function clearErr(){ $("err").hidden = true; }
   function digits(v){ return v.replace(/\D/g,""); }
@@ -800,6 +812,16 @@ footer p+p{margin-top:6px}
     var L = T[lang];
     var mobile = digits($("mobile").value).replace(/^65(?=\d{8}$)/,"");
     if (!/^[89]\d{7}$/.test(mobile)) { fail(L.errMobile, $("mobile")); return; }
+    // 12 Dec 2026: registered agents can't use the valuation form (checked on the server, /api/agent)
+    if (agentChecked !== mobile) {
+      var form = this;
+      checkAgent(mobile).then(function(isAgent){
+        if (isAgent) { fail(lang === "ms" ? "Halaman ini untuk pemilik rumah. Anda ejen hartanah? WhatsApp Andik di 8736 8736." : "This page is for homeowners. Are you a property agent? WhatsApp Andik at 8736 8736.", $("mobile")); return; }
+        agentChecked = mobile;
+        if (form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event("submit", {cancelable: true}));
+      });
+      return;
+    }
     var typeLabel = st.property === "HDB" ? T.en.hdb[st.unitType] : st.property === "Condo" ? T.en.condo[st.unitType] : T.en.landed[st.unitType];
     var d = {name:$("name").value.trim(), mobile:mobile, postal:st.postal, address:st.address, unit:$("unit").value.trim(),
              property:st.property, unitType:typeLabel || "", area:st.area, timeline:st.timeline || ""};
@@ -810,7 +832,8 @@ footer p+p{margin-top:6px}
         address: { first_name: d.name.split(" ")[0], postal_code: d.postal || "", country: "SG" }
       });
     } catch(e){}
-    convert("generate_lead", SEND_TO_FORM);
+    // 11 Dec 2026: no ad conversions for Andik and Mirta's own test submissions (8736 8736, 9710 8150, 9450 8732)
+    if (["87368736","97108150","94508732"].indexOf(mobile) < 0) convert("generate_lead", SEND_TO_FORM);
     var stamp = new Date().toLocaleString("en-SG",{timeZone:"Asia/Singapore",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
     if (LEAD_WEBHOOK) {
       var body = new URLSearchParams({
