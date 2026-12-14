@@ -427,6 +427,212 @@ footer b,footer a{color:var(--on-dark)}
 .hero .wrap{grid-template-columns:minmax(0,600px)!important;justify-content:center}
 .hero .card{order:1}
 .inreport{order:2}
+
+/* sell-page sections (14 Dec) */
+
+.sample{margin:0;text-align:center}
+.sample img{width:100%;height:auto;filter:saturate(.95)}
+.sample figcaption{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.blocks{grid-template-columns:repeat(4,minmax(0,1fr))}
+.families{margin-top:24px;display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+.families figure{margin:0;grid-column:span 3;height:280px;border-radius:14px;overflow:hidden;background:var(--line)}
+.families figure.w{grid-column:span 4}
+.families img{width:100%;height:100%;object-fit:cover}
+.proof{text-align:center;padding-bottom:0}
+.proof .sec-head{margin-inline:auto;justify-items:center}
+.hl{color:var(--terra)}
+.meet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.meet .photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.meet .photo{margin:0;position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4;box-shadow:0 24px 50px -30px rgba(21,36,31,.5)}
+.meet .photo img{width:100%;height:100%;object-fit:cover}
+.meet .photo figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);color:var(--ink);font-weight:800;font-size:13px;padding:5px 11px;border-radius:999px}
+.meet h2{font-size:clamp(30px,4.4vw,46px);margin-top:6px}
+.meet .intro{color:var(--muted);margin-top:12px;font-size:17px}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.person{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px}
+.person b{display:block}.person span{display:block;font-size:13px;color:var(--teal);font-weight:600;margin-top:2px}.person p{margin:8px 0 0;font-size:14.5px;color:var(--muted)}
+.creds{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.creds span{background:#E3ECE8;color:var(--teal);font-weight:700;font-size:14px;padding:8px 12px;border-radius:10px}
+@media (min-width:1100px){.blocks .blk h3{font-size:19px}.blocks .row{grid-template-columns:52px 1fr;row-gap:0;font-size:14.5px}.blocks .row b{font-size:15.5px}.blocks .row small{grid-column:2}}
+@media (max-width:1099px){.blocks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:899px){
+  .meet{grid-template-columns:1fr;gap:24px}
+}
+@media (max-width:760px){.families{grid-template-columns:1fr 1fr;gap:8px}.families figure,.families figure.w{grid-column:span 1;height:190px}.families figure:last-child{grid-column:span 2;height:220px}}
+@media (max-width:600px){.blocks{grid-template-columns:1fr}.people{grid-template-columns:1fr}}
+
+
+/* space-page colours + centred form (Andik 14 Dec) */
+:root{--cream:#F6F2EA;--paper:#fff;--line:#E6DFD2;--muted:#5E6762;--gold:#C9A04B;--terra-d:#A9461F;--tint:#EEF4F2}
+body{background:#fff;font-size:17px;line-height:1.6}
+h1,h2,h3,.qt,.logo b,.tagline,.story .sig,.thanks .sig,footer .tl,.range,.blk h3,.ph .bn,.card-photo .ph-fallback,.avatar-fallback{font-family:var(--sans)!important}
+h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.025em}
+.wrap{max-width:1140px}
+.topbar{background:var(--forest);color:var(--on-dark);text-align:center;font-size:13.5px;font-weight:700;letter-spacing:.02em;padding:9px 16px}
+.topbar span{color:var(--gold)}
+.topbar .short{display:none}
+@media (max-width:600px){.topbar .long{display:none}.topbar .short{display:inline}.topbar{font-size:12.5px;padding:7px 12px}}
+header{background:rgba(255,255,255,.96)}
+header .wrap{min-height:66px}
+.logo{flex-direction:column;align-items:flex-start;gap:0;line-height:1.05}
+.logo b{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.logo span{font-size:10.5px;font-weight:700;letter-spacing:.16em;margin-top:3px}
+.hcta b{font-size:15px}
+.hbtn{display:inline-flex;align-items:center;min-height:42px;padding:0 20px;border-radius:999px;background:var(--terra);color:#fff;font-size:15px;font-weight:800;text-decoration:none;white-space:nowrap}
+.hbtn:hover{background:var(--terra-d)}
+@media (max-width:719px){.hbtn{display:none}}
+.lang{background:#fff}
+/* hero */
+.hero{background:var(--cream)}
+.hero .wrap{grid-template-columns:minmax(0,400px) minmax(0,460px);justify-content:center;gap:36px;padding-block:40px 56px}
+.hero-head{grid-column:1/-1;text-align:center;max-width:880px;margin:0 auto}
+.hero-head .eyebrow{color:var(--terra);letter-spacing:.12em}
+.hero h1{font-size:clamp(34px,5.4vw,60px);margin-top:10px}
+.hero h1 em{font-style:normal;color:var(--terra)}
+.tagline{font-size:clamp(17px,1.9vw,19.5px);font-weight:500;color:var(--muted);margin:14px auto 0;max-width:36em}
+.tagline i{display:inline;font-style:normal;font-size:inherit;color:inherit}
+.tagline i::before{content:" "}
+.trust{justify-content:center;margin-top:16px}
+.trust p{font-size:15px}
+.stars{color:#E8A317}
+.hero-photo{margin:0;position:relative;border-radius:20px;overflow:hidden;background:var(--teal);aspect-ratio:4/5;box-shadow:0 24px 50px -28px rgba(21,36,31,.45)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero-photo figcaption{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(21,36,31,.82);color:var(--on-dark);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.4}
+.hero-photo figcaption b{display:block;font-size:16px;color:#fff}
+.card{background:#fff;border-color:var(--line);border-radius:20px}
+.wiz-top h2,.card h2{font-size:26px}
+.qt{font-size:22px;font-weight:800;letter-spacing:-.015em}
+.btn{border-radius:999px;font-weight:800;box-shadow:0 14px 28px -12px rgba(196,85,47,.65)}
+.btn:hover{filter:none;background:var(--terra-d)}
+.btn.wa{box-shadow:none}.btn.wa:hover{background:#18763F}
+.btn.ghost{box-shadow:none}
+.row-in .btn.go{border-radius:14px;box-shadow:none}
+.opt:hover,.opt[aria-pressed="true"]{border-color:var(--terra);background:#FBEFE9;color:var(--terra-d)}
+input.big:focus,.field input:focus,.phone:focus-within{border-color:var(--terra)}
+.thanks .tick{background:#FBEFE9;color:var(--terra)}
+.thanks h2{font-size:30px}
+.thanks .sig,.story .sig{font-weight:800;color:var(--terra);font-size:20px}
+@media (max-width:899px){
+  .hero .wrap{grid-template-columns:1fr;gap:18px;padding-block:22px 40px}
+  .hero-photo{display:none}
+  .hero h1{font-size:clamp(32px,9vw,44px)}
+}
+/* proof + contrast + close (from the plan page) */
+.proof{padding:56px 0 0;text-align:center}
+.proof h2{font-size:clamp(26px,3.4vw,36px)}
+.proof p{color:var(--muted);margin-top:8px}
+.hl{color:var(--terra)}
+.families{margin-top:24px;display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+.families figure{margin:0;grid-column:span 3;height:300px;border-radius:14px;overflow:hidden;background:var(--line)}
+
+.families img{width:100%;height:100%;object-fit:cover}
+@media (max-width:760px){.families{grid-template-columns:1fr 1fr;gap:8px}.families figure,.families figure.w{grid-column:span 1;height:210px}}
+.contrast{background:var(--forest);color:var(--on-dark);padding:64px 0;margin-top:56px}
+.contrast .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.contrast h2{font-size:clamp(30px,4.4vw,48px)}
+.contrast h2 s{color:var(--on-dark-muted);text-decoration-color:var(--terra);text-decoration-thickness:3px;font-weight:700}
+.contrast h2 em{font-style:normal;color:var(--gold)}
+.contrast p{color:var(--on-dark-muted);font-size:18px}
+.contrast p+p{margin-top:12px}
+.contrast .who{color:var(--on-dark);font-weight:700}
+@media (max-width:899px){.contrast .wrap{grid-template-columns:1fr;gap:20px}.contrast{padding:52px 0;margin-top:44px}}
+.prices{background:#fff;color:var(--ink);padding-top:64px}
+.prices .eyebrow{color:var(--terra)}
+.prices .sec-head p,.prices .source{color:var(--muted)}
+.blk{background:var(--cream);border-color:var(--line)}
+.blk-town{color:var(--terra)}
+.lease{border-color:var(--line);color:var(--muted)}
+.rows{border-top-color:var(--line)}
+.row span:first-child,.row small{color:var(--muted)}
+.eyebrow{color:var(--terra)}
+.sec-head h2{font-size:clamp(28px,4vw,42px)}
+#story{background:var(--cream)}
+.story .ph-box{border-color:#fff}
+.paths b{color:var(--terra)}
+.sold article,.rev{background:#fff}
+.vid figcaption small{color:var(--terra)}
+#faq{background:#fff}
+.close{background:var(--forest);color:var(--on-dark);text-align:center;padding:72px 0}
+.close .hl{color:var(--gold)}
+.close h2{font-size:clamp(30px,4.6vw,50px);max-width:16em;margin-inline:auto}
+.close p{color:var(--on-dark-muted);margin:14px auto 0;max-width:34em;font-size:18px}
+.close .btn{width:auto;padding:0 30px;margin-top:26px;min-height:56px}
+.close .sign{margin-top:22px;color:var(--gold);font-weight:700}
+footer{background:#0F1A16;color:#93A098;border-top:0;padding:34px 0 30px}
+footer .tl{font-weight:800;color:var(--on-dark)}
+footer b,footer a{color:var(--on-dark)}
+/* desktop: hero, then form, then what's in the report, one column (Andik 12 Dec) */
+.hero .wrap{grid-template-columns:minmax(0,600px)!important;justify-content:center}
+.hero .card{order:1}
+.inreport{order:2}
+
+.inreport{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 26px 22px}
+.inreport ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.inreport li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:16.5px;line-height:1.45;font-weight:500}
+.inreport li::before{content:"✓";width:22px;height:22px;border-radius:50%;background:#FBEFE9;color:var(--terra);display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:1px}
+.inreport .who{display:flex;gap:12px;align-items:center;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.inreport .who img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:center 25%}
+.inreport .who b{display:block}.inreport .who span{font-size:14px;color:var(--muted)}
+.inreport{order:2}
+.inr-grid{display:grid;grid-template-columns:1fr 250px;gap:16px;align-items:center}
+.cta-row{text-align:center;margin-top:34px}
+.cta-row .btn{display:inline-flex;width:auto;padding:0 30px;min-height:54px;align-items:center}
+.sample{margin:0;text-align:center}
+.sample img{width:100%;height:auto}
+.sample figcaption{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.hero .wrap{padding-block:22px 48px;gap:20px}
+.hero h1{font-size:clamp(32px,4.6vw,52px)}
+@media (max-width:899px){.hero .wrap{padding-block:12px 36px;gap:16px}.hero h1{font-size:clamp(30px,8.4vw,40px)}}
+@media (max-width:600px){.inr-grid{grid-template-columns:1fr}.sample{max-width:340px;margin:4px auto 0}.inreport{padding:22px 18px 18px}}
+.families figure.w{grid-column:span 4}
+
+.inreport li p{margin:0}
+.inreport li b{display:block;font-weight:800;font-size:16.5px;line-height:1.3;color:var(--ink)}
+.inreport li span{display:block;font-weight:500;font-size:15px;color:var(--muted);margin-top:2px}
+.inreport ul{gap:14px}
+/* alternate section colours */
+#prices{background:#fff}
+#sold{background:var(--cream)}
+#sold .sold article,#sold .rev{background:#fff}
+#families{background:#fff;padding:56px 0}
+#meet{background:var(--cream)}
+#meet .person{background:#fff}
+#faq{background:#fff;padding-top:56px!important}
+
+/* CTA: same label, centred, slow bounce (Andik 14 Dec) */
+.cta-row{text-align:center;margin-top:34px}
+@keyframes ctaBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.cta-row .btn{animation:ctaBounce 2.4s ease-in-out infinite}
+.cta-row .btn:hover{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.cta-row .btn{animation:none}}
+/* sample report under the list on all screens */
+.inr-grid{grid-template-columns:1fr!important;gap:20px}
+.sample{max-width:480px;margin:6px auto 0}
+
+.vids{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:899px){.vids{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.vids{grid-template-columns:none}}
+
+/* mobile: price blocks as a side-swipe row (Andik 14 Dec) */
+.swipe-hint{display:none}
+@media (max-width:600px){
+  .blocks{display:grid;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-18px;padding:0 18px 8px;scroll-padding-inline:18px;-webkit-overflow-scrolling:touch}
+  .blocks .blk{scroll-snap-align:start}
+  .blocks .blk h3{font-size:22px}
+  .blocks .row{grid-template-columns:58px 1fr;row-gap:0}
+  .blocks .row b{white-space:nowrap}
+  .blocks .row small{grid-column:2}
+  .swipe-hint{display:block;font-size:13.5px;font-weight:700;color:var(--terra);margin:-14px 0 12px}
+}
+
+.vids{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.vid figcaption{font-size:16px;font-weight:800}
+.vid figcaption small{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--terra)}
+@media (max-width:899px){.vids{grid-template-columns:1fr 1fr!important}}
+@media (max-width:600px){.vids{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:min(78vw,320px)}}
+
+.inr-grid .sample{order:-1;margin:0 auto 4px}
+
 </style>
 </head>
 <body>
@@ -545,11 +751,112 @@ footer b,footer a{color:var(--on-dark)}
 
   
 
-  <div hidden><div id="blocks"></div><div id="soldList"></div></div>
+
+  <section class="prices" id="prices">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-ms="Harga sebenar · 12 bulan lepas">Real prices · last 12 months</p>
+        <h2 data-ms="Apa yang jiran anda dapat tahun ini">What your neighbours sold for this year</h2>
+      </div>
+      <p class="swipe-hint" data-ms="Leret untuk lihat 8 blok →">Swipe to see all 8 blocks →</p>
+      <div class="blocks" id="blocks"></div>
+      <p class="source" data-ms="Sumber: data harga jualan semula flat HDB di data.gov.sg, permohonan berdaftar Dis 2025 hingga Nov 2026. Bilangan dalam kurungan ialah jumlah jualan. Ini harga lepas, bukan penilaian.">Source: HDB resale flat prices on data.gov.sg, registered Dec 2025 to Nov 2026. Numbers in brackets are how many sold. These are past prices, not a valuation.</p>
+      <div class="cta-row"><a class="btn" href="#check" data-ms="Semak harga flat saya">Check my flat's price</a></div>
+    </div>
+  </section>
+
+
+  <section id="sold">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-ms="Baru dijual oleh kami">Recently sold by us</p>
+        <h2 data-ms="Rumah yang kami jual di Punggol dan Sengkang">Homes we've sold in Punggol and Sengkang</h2>
+      </div>
+      <div class="sold" id="soldList" tabindex="0" role="region" aria-label="Homes we have sold"></div>
+
+      <div class="sec-head sub">
+        <h2 data-ms="Apa kata mereka tentang kami">What people say about us</h2>
+      </div>
+      <div class="reviews">
+        <figure class="rev">
+          <span class="stars" aria-label="5 stars">★★★★★</span>
+          <blockquote>“Your attention to detail, responsiveness and dedication made our experience smooth and stress-free!!”</blockquote>
+          <figcaption><b>Diyana</b> · <span data-ms="Jual 4-bilik, Punggol">Sold a 4-room, Punggol</span></figcaption>
+        </figure>
+        <figure class="rev">
+          <span class="stars" aria-label="5 stars">★★★★★</span>
+          <blockquote>“Andik was extremely helpful, open, transparent, and reliable through the whole process.”</blockquote>
+          <figcaption><b>Shina</b> · <span data-ms="Jual 4-bilik, Punggol">Sold a 4-room, Punggol</span></figcaption>
+        </figure>
+        <figure class="rev">
+          <span class="stars" aria-label="5 stars">★★★★★</span>
+          <blockquote>“Andik was effective in protecting my interests as his client… I felt safe with him handling my real estate transaction.”</blockquote>
+          <figcaption><b>Nabil</b> · <span data-ms="Jual 4-bilik, Punggol">Sold a 4-room, Punggol</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="sec-head sub">
+        <h2 data-ms="Testimoni daripada pelanggan yang gembira">Testimonials from happy clients</h2>
+      </div>
+      <div class="vids" id="vids">
+        <figure class="vid">
+          <button class="vbox" type="button" data-yt="eGR3yy6DjXQ" aria-label="Play: Azhar &amp; Hafizah, Upgraders"><img src="https://i.ytimg.com/vi/eGR3yy6DjXQ/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span></button>
+          <figcaption><small data-ms="Naik taraf">Upgraders</small>Azhar &amp; Hafizah</figcaption>
+        </figure>
+        <figure class="vid">
+          <button class="vbox" type="button" data-yt="avTZy2KYlcc" aria-label="Play: Faiz &amp; Mizah, Upgraders"><img src="https://i.ytimg.com/vi/avTZy2KYlcc/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span></button>
+          <figcaption><small data-ms="Naik taraf">Upgraders</small>Faiz &amp; Mizah</figcaption>
+        </figure>
+        <figure class="vid">
+          <button class="vbox" type="button" data-yt="B9qhPIzvHSk" aria-label="Play: Habib &amp; Nabilah, First-time buyers"><img src="https://i.ytimg.com/vi/B9qhPIzvHSk/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span></button>
+          <figcaption><small data-ms="Pembeli kali pertama">First-time buyers</small>Habib &amp; Nabilah</figcaption>
+        </figure>
+        <figure class="vid">
+          <button class="vbox" type="button" data-yt="py-YhrtGXfk" aria-label="Play: Cik Hafiz &amp; Cik Mira, Rightsizers"><img src="https://i.ytimg.com/vi/py-YhrtGXfk/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play"></span></button>
+          <figcaption><small data-ms="Right-size">Rightsizers</small>Cik Hafiz &amp; Cik Mira</figcaption>
+        </figure>
+      </div>
+      <div class="cta-row"><a class="btn" href="#check" data-ms="Semak harga flat saya">Check my flat's price</a></div>
+    </div>
+  </section>
+
+  <section class="proof" id="families">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-ms="&lt;span class=&quot;hl&quot;&gt;100+ keluarga&lt;/span&gt; kami bantu sejak 2019"><span class="hl">100+ families</span> we've helped since 2019</h2>
+        <p data-ms="Rumah pertama, naik taraf dan right-size, di seluruh Singapura.">First homes, upgrades and rightsizing, across Singapore.</p>
+      </div>
+      <div class="families"><figure class=""><img src="/img/families/family-1.webp" alt="Andik in a planning session with a couple" loading="lazy" decoding="async" style="object-position:50% 68%"></figure><figure class=""><img src="/img/families/family-2.webp" alt="Key collection at HDB" loading="lazy" decoding="async" style="object-position:50% 40%"></figure><figure class=""><img src="/img/families/family-4.webp" alt="Andik with a client at HDB key collection" loading="lazy" decoding="async" style="object-position:50% 32%"></figure><figure class=""><img src="/img/families/family-5.webp" alt="Andik and Mirta with clients in their new flat" loading="lazy" decoding="async" style="object-position:50% 50%"></figure><figure class="w"><img src="/img/families/family-3.webp" alt="Clients after completion at HDB Hub" loading="lazy" decoding="async" style="object-position:50% 62%"></figure><figure class="w"><img src="/img/families/family-7.webp" alt="Andik with a family at HDB Hub" loading="lazy" decoding="async" style="object-position:50% 50%"></figure><figure class="w"><img src="/img/families/family-6.webp" alt="Young couple at their HDB key collection" loading="lazy" decoding="async" style="object-position:50% 45%"></figure></div>
+    </div>
+  </section>
+
+  <section id="meet">
+    <div class="wrap meet">
+      <div class="photos"><figure class="photo"><img src="/img/andik-studio.webp" alt="Andik Imran" loading="lazy" width="720" height="960"><figcaption>Andik</figcaption></figure><figure class="photo"><img src="/img/mirta-studio.webp" alt="Mirta Syazanna" loading="lazy" width="720" height="960"><figcaption>Mirta</figcaption></figure></div>
+      <div>
+        <p class="eyebrow" data-ms="Kenali perunding anda">Meet your consultants</p>
+        <h2 data-ms="Hai, kami &lt;span class=&quot;hl&quot;&gt;Andik &amp;amp; Mirta&lt;/span&gt;">Hi, we're <span class="hl">Andik &amp; Mirta</span></h2>
+        <p class="intro" data-ms="Kami bantu keluarga HDB naik taraf tanpa menyesakkan wang tunai.">We help HDB families upgrade without stretching their cash.</p>
+        <p class="intro" data-ms="Selama bertahun-tahun, ada dua perkara yang terlalu kerap kami lihat. Ada keluarga yang tinggal terlalu lama di flat yang semakin tua, sampai pembeli makin kurang dan susah nak jual bila bersara. Ada pula yang lompat ke rumah lebih besar, kemudian menyesal dua tahun kemudian sebab ansuran terlalu berat.">Over the years we've seen two things happen too often. Some families stay too long in an ageing flat, until the buyer pool shrinks and it's hard to sell at retirement. Others jump to a bigger home and regret it two years later because the instalments are too heavy.</p>
+        <p class="intro" data-ms="Kedua-duanya berakhir sama: tertekan bila usia meningkat, dan kadang-kadang jadi beban kepada anak-anak. Itulah satu perkara yang setiap ibu bapa yang kami jumpa kata mereka tak mahu.">Both end the same way: stress when we're older, and sometimes becoming a burden to our children. That's the one thing every parent we meet tells us they don't want.</p>
+        <p class="intro" data-ms="Kami sendiri pernah buat langkah ini, dari BTO 3-bilik ke kondo, jadi kami faham betapa besarnya keputusan ini.">We've made the jump ourselves, from a 3-room BTO to a condo, so we know how big this decision feels.</p>
+        <div class="people">
+          <div class="person"><b>Andik Imran</b><span>Associate Group Director, PropNex · CEA R061801F</span><p data-ms="Ejen sejak 2019, penjual terbaik setiap tahun sejak itu. Pencipta SAFE Upgrading Plan.">Agent since 2019, top producer every year since. Creator of the SAFE Upgrading Plan.</p></div>
+          <div class="person"><b>Mirta Syazanna</b><span>Consultant, PropNex · CEA R070524E</span><p data-ms="Membawa latar belakang pemasaran dalam cara kami persembahkan dan jual rumah anda.">Brings a marketing background to how we present and sell your home.</p></div>
+        </div>
+        <div class="creds"><span data-ms="100+ keluarga sejak 2019">100+ families since 2019</span><span data-ms="65+ ulasan Google">65+ Google reviews</span><span data-ms="Kes faraid &amp; harta pusaka">Faraid &amp; estate cases</span></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="cta-row"><a class="btn" href="#check" data-ms="Semak harga flat saya">Check my flat's price</a></div>
+    </div>
+  </section>
+
   <section id="faq" style="padding-top:0">
     <div class="wrap faq">
       <div class="sec-head">
-        <h2 data-ms="Soalan lazim">Frequently asked questions</h2>
+        <p class="eyebrow" data-ms="Soalan lazim">Questions</p>
+        <h2 data-ms="Sebelum anda bermula">Before you start</h2>
       </div>
       <details>
         <summary data-ms="Adakah ini percuma?">Is this free?</summary>
@@ -560,23 +867,36 @@ footer b,footer a{color:var(--on-dark)}
         <p data-ms="Boleh sangat. Ramai pelanggan kami mula dengan semak harga, dan buat keputusan beberapa bulan kemudian. Kami takkan desak. Janji.">Of course. Many of our clients start with a price check and decide months later. We won't push you. Promise.</p>
       </details>
       <details>
-        <summary data-ms="Rumah pusaka, pentadbiran harta atau perceraian. Boleh bantu?">Inherited flat, estate administration or divorce. Can you help?</summary>
+        <summary data-ms="Rumah pusaka atau pentadbiran harta. Boleh bantu?">Inherited flat or estate administration. Can you help?</summary>
         <p data-ms="Ya. Kami tahu urusan ini melibatkan perasaan ramai orang. Kami uruskan jualan dan proses HDB dengan tenang, dan bekerjasama dengan peguam anda untuk bahagian undang-undang.">Yes. We know these sales involve a lot of feelings. We handle the sale and the HDB process calmly, and work with your lawyer on the legal side.</p>
       </details>
       <details>
         <summary data-ms="Adakah maklumat saya dirahsiakan?">Is my information private?</summary>
         <p data-ms="Ya. Kami hanya gunakannya untuk membalas permintaan anda, selaras dengan PDPA.">Yes. We only use it to reply to your request, in line with the PDPA.</p>
       </details>
+      <details>
+        <summary data-ms="Adakah saya akan terima mesej spam?">Will I get spammed?</summary>
+        <p data-ms="Tidak. Anda terima laporan anda di WhatsApp daripada 8736 8736, dan Andik mungkin hubungi anda sekali. Tiada senarai mesej pukal. Balas &quot;Stop&quot; bila-bila masa dan kami berhenti.">No. You get your report on WhatsApp from 8736 8736, and Andik may reach out once. No mass-message lists. Reply "Stop" anytime and we stop.</p>
+      </details>
+      <details>
+        <summary data-ms="Berapa cepat saya dapat laporan?">How fast will I get my report?</summary>
+        <p data-ms="Kami WhatsApp anda untuk sahkan alamat. Tekan Yes, correct dan laporan sampai dalam beberapa minit.">We WhatsApp you to confirm your address. Tap Yes, correct and the report arrives within a few minutes.</p>
+      </details>
+      <details>
+        <summary data-ms="Sejauh mana tepatnya harga ini?">How accurate is the price?</summary>
+        <p data-ms="Ia berdasarkan jualan HDB sebenar di blok dan jalan anda, diselaraskan ikut tingkat dan saiz. Ia panduan, bukan penilaian rasmi. Arah, keadaan dan renovasi boleh ubah harga, jadi Andik boleh sahkan dalam panggilan ringkas.">It's based on real HDB sales in your block and street, adjusted for floor and size. It's a guide, not a formal valuation. Facing, condition and renovation can move the price, so Andik can confirm it in a short call.</p>
+      </details>
+      <div class="cta-row"><a class="btn" href="#check" data-ms="Semak harga flat saya">Check my flat's price</a></div>
     </div>
   </section>
 </main>
 
-  
 <footer>
   <div class="wrap">
     <p class="tl">Your home, in the right hands.<br>Aimed at what's best for your family.</p>
     <p>Andik Imran (CEA R061801F) · Mirta Syazanna (CEA R070524E) · PropNex Realty Pte Ltd (CEA Licence L3008022J)</p>
     <p data-ms="Harga yang dipaparkan ialah transaksi lepas daripada data HDB dan bukan penilaian atau nasihat kewangan.">Prices shown are past HDB transactions and are not a valuation or financial advice.</p>
+    <p>Andik <span class="num">+65 8736 8736</span></p>
   </div>
 </footer>
 
@@ -590,16 +910,17 @@ footer b,footer a{color:var(--on-dark)}
   var LEAD_WEBHOOK = "https://hook.eu1.make.com/r2xwq6c4xa2bv7gpruswla6e7w3pw9v8";
 
   /* ===== DATA: HDB resale (data.gov.sg). [type, min, max, sales] in S$ thousands. =====
-     East (Tampines, Pasir Ris): registered Dec 2025 – Nov 2026. North-East (Punggol, Sengkang): Nov 2025 – Oct 2026.
-     Order is East, North-East, East, North-East.
-     This file is served at / and at /east/ (identical copies). After editing, run: cp index.html east/index.html */
+     Punggol and Sengkang, leases from 2010, resale applications registered Dec 2025 – Nov 2026 (pulled 14 Dec 2026).
+     Busiest block per street with both 4-room and 5-room sales. /east/ has its own copy of this page; don't copy over it. */
   var BLOCKS = [
-    {town:"Tampines", blk:"876C Tampines Ave 8", lease:2021, rows:[["4 ROOM",696,794,10],["5 ROOM",818,995,16]]},
-    {town:"Punggol", blk:"422A Northshore Dr", lease:2021, rows:[["4 ROOM",708,848,7],["5 ROOM",880,1100,14]]},
-    {town:"Pasir Ris", blk:"530C Pasir Ris Dr 1", lease:2015, rows:[["4 ROOM",758,855,5],["5 ROOM",945,945,2]]},
-    {town:"Sengkang", blk:"338A Anchorvale Cres", lease:2018, rows:[["4 ROOM",686,739,6],["5 ROOM",815,835,3]]},
-    {town:"Tampines", blk:"619A Tampines St 61", lease:2021, rows:[["4 ROOM",732,840,14],["5 ROOM",865,965,12]]},
-    {town:"Punggol", blk:"310B Punggol Walk", lease:2016, rows:[["4 ROOM",635,702,11],["5 ROOM",820,860,3]]}
+    {town:"Punggol", blk:"422A Northshore Dr", lease:2021, rows:[["4 ROOM",708,848,7],["5 ROOM",880,1100,16]]},
+    {town:"Sengkang", blk:"356B Anchorvale Lane", lease:2021, rows:[["4 ROOM",645,728,4],["5 ROOM",840,1013,12]]},
+    {town:"Punggol", blk:"308A Punggol Walk", lease:2016, rows:[["4 ROOM",668,785,11],["5 ROOM",877,935,4]]},
+    {town:"Sengkang", blk:"457A Sengkang West Rd", lease:2020, rows:[["4 ROOM",668,668,1],["5 ROOM",745,827,10]]},
+    {town:"Punggol", blk:"684A Edgedale Plains", lease:2018, rows:[["4 ROOM",640,750,5],["5 ROOM",733,810,7]]},
+    {town:"Sengkang", blk:"416B Fernvale Link", lease:2016, rows:[["4 ROOM",648,675,5],["5 ROOM",780,850,5]]},
+    {town:"Punggol", blk:"288A Punggol Pl", lease:2013, rows:[["4 ROOM",713,805,6],["5 ROOM",955,975,2]]},
+    {town:"Sengkang", blk:"338A Anchorvale Cres", lease:2018, rows:[["4 ROOM",686,739,6],["5 ROOM",815,835,3]]}
   ];
   var SOLD_NE = [
     {img:"/img/sold-1.webp", area:"Punggol · Sumang", blk:"Blk 325B Sumang Walk", type:"4 ROOM", sqm:93},
@@ -609,15 +930,7 @@ footer b,footer a{color:var(--on-dark)}
     {img:"/img/sold-5.webp", area:"Sengkang · Rivervale", blk:"Blk 126 Rivervale St", type:"5 ROOM", sqm:120},
     {img:"/img/sold-6.webp", area:"Punggol · Edgedale Plains", blk:"Blk 120B Edgedale Plains", type:"3 ROOM", sqm:68}
   ];
-  var SOLD_EAST = [
-    {img:"/east/img/sold-1.webp", area:"Pasir Ris", blk:"Blk 101 Pasir Ris St 12", kind:"HDB"},
-    {img:"/east/img/sold-2.webp", area:"Tampines", blk:"Blk 246 Tampines St 21", kind:"HDB"},
-    {img:"/east/img/sold-3.webp", area:"Tampines", blk:"Blk 723 Tampines St 72", kind:"HDB"},
-    {img:"/east/img/sold-4.webp", area:"Tampines", blk:"Blk 879A Tampines Ave 8", kind:"HDB"},
-    {img:"/east/img/sold-5.webp", area:"Tampines", blk:"Blk 343 Tampines St 33", kind:"HDB"},
-    {img:"/east/img/sold-6.webp", area:"Tampines", blk:"Treasure at Tampines", kind:"Condo"}
-  ];
-  var SOLD = []; SOLD_EAST.forEach(function(x, i){ SOLD.push(x); if (SOLD_NE[i]) SOLD.push(SOLD_NE[i]); });
+  var SOLD = SOLD_NE.slice();
 
   /* ===== TEXT ===== */
   var T = {
