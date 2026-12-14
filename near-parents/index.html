@@ -302,8 +302,6 @@ footer p+p{margin-top:6px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 
-/* sell-page sections (14 Dec) */
-
 .sample{margin:0;text-align:center}
 .sample img{width:100%;height:auto;filter:saturate(.95)}
 .sample figcaption{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:2px}
@@ -507,7 +505,6 @@ footer b,footer a{color:var(--on-dark)}
 
 .inr-grid .sample{order:-1;margin:0 auto 4px}
 
-
 .next-plan{margin-top:6px;padding:16px;border-radius:14px;background:var(--cream);display:grid;gap:8px;justify-items:center;width:100%}
 .next-plan p{color:var(--ink)!important;font-weight:600}
 .next-plan .count{font-size:15px;color:var(--muted)!important;font-weight:500}
@@ -563,24 +560,16 @@ footer b,footer a{color:var(--on-dark)}
 <main id="top">
   <div class="hero">
     <div class="wrap">
-      <div>
+      <div class="hero-head">
         <p class="eyebrow" data-ms="Untuk pemilik HDB yang baru cukup MOP">For HDB owners who just hit MOP</p>
         <h1 data-ms="Pindah dekat ibu bapa, ke <em>rumah lebih besar</em>, dengan geran sehingga $30k.">Move near your parents, into a <em>bigger home</em>, with up to $30k in grants.</h1>
-        <p class="tagline">Your home, in the right hands.<i>Aimed at what's best for your family.</i></p>
-        <div class="trust">
-          <p><b>Andik &amp; Mirta</b> · <span data-ms="CEA R061801F · R070524E">CEA R061801F · R070524E</span><br><span class="stars" aria-hidden="true">★★★★★</span> <span data-ms="65+ ulasan Google">65+ Google reviews</span></p>
-        </div>
       </div>
 
+      <div class="inreport"><p class="eyebrow" data-ms="Apa dalam laporan anda">What's in your report</p><div class="inr-grid"><ul><li><p><b data-ms="Tahu harga anda sebelum orang lain beritahu harga mereka.">Know your number before anyone else tells you theirs.</b><span data-ms="Anggaran harga flat anda, dikira ikut tingkat dan saiz anda. Bukan teka-teka.">Your flat's estimated price, worked out for your floor and your size. No guessing.</span></p></li><li><p><b data-ms="Tengok apa yang jiran anda betul-betul dapat.">See what your neighbours actually got.</b><span data-ms="Setiap jualan terkini di blok anda: tingkat berapa, harga berapa.">Every recent sale in your block: which floor, what price.</span></p></li><li><p><b data-ms="Jalan anda, dalam tiga angka.">Your street, in three numbers.</b><span data-ms="Jualan terendah, tengah dan tertinggi dalam 12 bulan lepas.">The lowest, middle and highest sale of the last 12 months.</span></p></li><li><p><b data-ms="Tahu bila anda di puncak.">Know when you're on top.</b><span data-ms="Trend harga bertahun-tahun, dan berapa sebenarnya nilai tingkat lebih tinggi.">Years of price trend, and what a higher floor is really worth.</span></p></li><li><p><b data-ms="Jam pajakan anda.">The clock on your lease.</b><span data-ms="Berapa tahun lagi berbaki, dan fakta tentang blok anda.">How many years are left, and the facts on your block.</span></p></li><li><p><b data-ms="Terus ke WhatsApp anda.">Straight to your WhatsApp.</b><span data-ms="Tak perlu tunggu, tak perlu kejar.">No waiting, no chasing.</span></p></li></ul><figure class="sample"><img src="/img/sample-report-v3.webp" alt="Sample pages of the home report" width="782" height="763" loading="lazy" decoding="async"><figcaption data-ms="Contoh laporan">Sample report</figcaption></figure></div></div>
       <div class="card" id="check" aria-live="polite">
         <div id="wiz">
           <div class="wiz-top">
-            <h2 data-ms="Langkah pertama: berapa nilai flat anda?">Step one: what's your flat worth?</h2>
-            <ul class="stack" id="stack">
-              <li data-ms="Jualan terkini di blok anda, dihantar di WhatsApp">Recent sales in your own block, sent on WhatsApp</li>
-              <li data-ms="Kemudian: geran, pinjaman dan jadual untuk pindah sekali">Then: grant, loan and timeline to move once</li>
-              <li data-ms="Tiada kewajipan untuk melantik kami">No obligation to list with us</li>
-            </ul>
+            <h2 data-ms="Dapatkan laporan penilaian rumah percuma anda">Get your free home valuation report</h2>
           </div>
 
           <form id="form" novalidate>
@@ -619,6 +608,17 @@ footer b,footer a{color:var(--on-dark)}
               </div>
             </div>
 
+            <!-- Selling timeline -->
+            <div class="step" id="st-timeline" hidden>
+              <p class="qt" data-ms="Bila anda bercadang nak jual?">When are you planning to sell?</p>
+              <div class="opts">
+                <button type="button" class="opt" data-field="timeline" data-val="Within 3 months" data-ms="Dalam 3 bulan">Within 3 months</button>
+                <button type="button" class="opt" data-field="timeline" data-val="3-6 months" data-ms="3–6 bulan">3–6 months</button>
+                <button type="button" class="opt" data-field="timeline" data-val="6-12 months" data-ms="6–12 bulan">6–12 months</button>
+                <button type="button" class="opt" data-field="timeline" data-val="Just checking value" data-ms="Saja nak tahu harga">Just checking the value</button>
+              </div>
+            </div>
+
             <!-- Name -->
             <div class="step" id="st-name" hidden>
               <label class="qt" for="name" data-ms="Siapa nama anda?">What's your name?</label>
@@ -632,8 +632,9 @@ footer b,footer a{color:var(--on-dark)}
             <div class="step" id="st-mobile" hidden>
               <label class="qt" for="mobile" data-ms="Nombor WhatsApp anda?">What's your WhatsApp number?</label>
               <div class="phone big"><span>+65</span><input id="mobile" name="mobile" inputmode="numeric" autocomplete="tel-national" placeholder="8123 4567" maxlength="9"></div>
-              <button class="btn" type="submit" data-ms="Hantar">Send</button>
-              <p class="fine" data-ms="Dengan menekan Hantar, anda bersetuju Andik atau Mirta menghubungi anda di WhatsApp tentang permintaan ini, selaras dengan PDPA. Tiada spam.">By tapping Send, you agree that Andik or Mirta may contact you on WhatsApp about this request, in line with the PDPA. No spam.</p>
+              <button class="btn" type="submit" data-ms="Minta laporan saya">Request my report</button>
+              <p class="fine callnote" data-ms="Kami akan WhatsApp anda dari 8736 8736 untuk sahkan alamat. Laporan anda menyusul beberapa minit selepas anda tekan Yes.">We'll WhatsApp you from 8736 8736 to confirm your address. Your report follows a few minutes after you tap Yes.</p>
+              <p class="fine" data-ms="Dengan menekan Minta laporan saya, anda bersetuju Andik atau Mirta menghubungi anda di WhatsApp tentang permintaan ini, selaras dengan PDPA. Tiada spam.">By tapping Request my report, you agree that Andik or Mirta may contact you on WhatsApp about this request, in line with the PDPA. No spam.</p>
             </div>
             <p class="err" id="err" hidden></p>
           </form>
@@ -665,7 +666,6 @@ footer b,footer a{color:var(--on-dark)}
       </div>
     </div>
   </div>
-
 
   <section class="prices" id="prices">
     <div class="wrap">
@@ -828,7 +828,7 @@ footer b,footer a{color:var(--on-dark)}
 
   /* ===== DATA: HDB resale (data.gov.sg). [type, min, max, sales] in S$ thousands. =====
      Punggol and Sengkang, leases from 2010, resale applications registered Dec 2025 – Nov 2026 (pulled 14 Dec 2026).
-     Busiest block per street with both 4-room and 5-room sales. /east/ has its own copy of this page; don't copy over it. */
+     Busiest block per street with both 4-room and 5-room sales. /east redirects to / (vercel.json). / is the control body; /near-parents and /space copy it and change only head tags + headline. */
   var BLOCKS = [
     {town:"Punggol", blk:"422A Northshore Dr", lease:2021, rows:[["4 ROOM",708,848,7],["5 ROOM",880,1100,16]]},
     {town:"Sengkang", blk:"356B Anchorvale Lane", lease:2021, rows:[["4 ROOM",645,728,4],["5 ROOM",840,1013,12]]},
@@ -1007,10 +1007,10 @@ footer b,footer a{color:var(--on-dark)}
         st.unitType = b.getAttribute("data-type");
         $("typeOpts").querySelectorAll(".opt").forEach(function(o){ o.setAttribute("aria-pressed", String(o === b)); });
         clearErr();
-        if (st.property === "Landed") { $("st-unit").hidden = true; show("st-name"); } else show("st-unit");
+        if (st.property === "Landed") { $("st-unit").hidden = true; show("st-timeline"); } else show("st-unit");
       });
     });
-    hideFrom(["st-unit","st-name","st-mobile"]);
+    hideFrom(["st-unit","st-timeline","st-name","st-mobile"]);
     show("st-type");
   }
 
@@ -1019,7 +1019,7 @@ footer b,footer a{color:var(--on-dark)}
     if (!st.address) { $("found").hidden = true; return; }
     $("found").innerHTML = '<span>'+st.address+'</span><span class="muted">· '+(L.kind[st.property] || "")+'</span><button type="button" id="changeKind">'+L.notRight+'</button>';
     $("found").hidden = false;
-    $("changeKind").addEventListener("click", function(){ hideFrom(["st-type","st-unit","st-name","st-mobile"]); show("st-kind"); });
+    $("changeKind").addEventListener("click", function(){ hideFrom(["st-type","st-unit","st-timeline","st-name","st-mobile"]); show("st-kind"); });
   }
 
   function lookup(){
@@ -1028,7 +1028,7 @@ footer b,footer a{color:var(--on-dark)}
     clearErr();
     if (pc === st.postal && st.property) return;
     st.postal = pc; st.area = areaFromPostal(pc); st.address = ""; st.property = "";
-    hideFrom(["st-kind","st-type","st-unit","st-name","st-mobile"]);
+    hideFrom(["st-kind","st-type","st-unit","st-timeline","st-name","st-mobile"]);
     // Address is looked up after the lead submits (OneMap now needs a server-side token).
     $("found").hidden = true;
     setKind("HDB");
@@ -1046,9 +1046,17 @@ footer b,footer a{color:var(--on-dark)}
     });
   });
 
+  document.querySelectorAll('#st-timeline .opt').forEach(function(b){
+    b.addEventListener("click", function(){
+      st.timeline = b.getAttribute("data-val");
+      document.querySelectorAll('#st-timeline .opt').forEach(function(o){ o.setAttribute("aria-pressed", String(o === b)); });
+      clearErr(); show("st-name");
+    });
+  });
+
   function nextFrom(which){
     var L = T[lang];
-    if (which === "unit") { if (!$("unit").value.trim()) { fail(L.errUnit, $("unit")); return; } clearErr(); show("st-name"); }
+    if (which === "unit") { if (!$("unit").value.trim()) { fail(L.errUnit, $("unit")); return; } clearErr(); show("st-timeline"); }
     if (which === "name") { if (!$("name").value.trim()) { fail(L.errName, $("name")); return; } clearErr(); show("st-mobile"); }
   }
   document.querySelectorAll("[data-next]").forEach(function(b){ b.addEventListener("click", function(){ nextFrom(b.getAttribute("data-next")); }); });
@@ -1060,7 +1068,7 @@ footer b,footer a{color:var(--on-dark)}
     if (st.property && !$("st-type").hidden) {
       var keep = st.unitType; setKind(st.property, st.hdbCounts); st.unitType = keep;
       $("typeOpts").querySelectorAll(".opt").forEach(function(o){ o.setAttribute("aria-pressed", String(o.getAttribute("data-type") === keep)); });
-      if (keep) { if (st.property !== "Landed") $("st-unit").hidden = false; if ($("unit").value.trim() || st.property === "Landed") $("st-name").hidden = false; if ($("name").value.trim()) $("st-mobile").hidden = false; }
+      if (keep) { if (st.property !== "Landed") $("st-unit").hidden = false; if ($("unit").value.trim() || st.property === "Landed") $("st-timeline").hidden = false; if (st.timeline) $("st-name").hidden = false; if ($("name").value.trim()) $("st-mobile").hidden = false; }
     }
     foundLine();
   }
@@ -1082,7 +1090,7 @@ footer b,footer a{color:var(--on-dark)}
     }
     var typeLabel = st.property === "HDB" ? T.en.hdb[st.unitType] : st.property === "Condo" ? T.en.condo[st.unitType] : T.en.landed[st.unitType];
     var d = {name:$("name").value.trim(), mobile:mobile, postal:st.postal, address:st.address, unit:$("unit").value.trim(),
-             property:st.property, unitType:typeLabel || "", area:st.area};
+             property:st.property, unitType:typeLabel || "", area:st.area, timeline:st.timeline || ""};
     last = d;
     try {
       if (window.gtag) gtag("set", "user_data", {
@@ -1096,7 +1104,7 @@ footer b,footer a{color:var(--on-dark)}
     if (LEAD_WEBHOOK) {
       var body = new URLSearchParams({
         submitted_at:stamp, name:d.name, mobile:mobile.slice(0,4)+" "+mobile.slice(4), wa_link:"https://wa.me/65"+mobile,
-        postal_code:d.postal, address:d.address, unit_no:d.unit, property:d.property, unit_type:d.unitType, area:d.area,
+        postal_code:d.postal, address:d.address, unit_no:d.unit, property:d.property, unit_type:d.unitType, area:d.area, timeline:d.timeline,
         language:lang, page:SOURCE + " | " + location.href
       });
       try { fetch(LEAD_WEBHOOK, {method:"POST", mode:"no-cors", body:body}); } catch(x){}

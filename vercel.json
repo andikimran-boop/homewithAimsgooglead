@@ -27,5 +27,17 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/east",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/east/",
+      "destination": "/",
+      "permanent": false
+    }
   ]
 }
