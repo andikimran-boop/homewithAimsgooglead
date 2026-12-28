@@ -38,6 +38,30 @@
       "source": "/east/",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/near-parents",
+      "has": [
+        {
+          "type": "query",
+          "key": "utm_content",
+          "value": "m3-punggol-selling-calc"
+        }
+      ],
+      "destination": "/punggol-sengkang/",
+      "permanent": false
+    },
+    {
+      "source": "/near-parents/",
+      "has": [
+        {
+          "type": "query",
+          "key": "utm_content",
+          "value": "m3-punggol-selling-calc"
+        }
+      ],
+      "destination": "/punggol-sengkang/",
+      "permanent": false
     }
   ]
 }
