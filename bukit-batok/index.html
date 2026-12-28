@@ -599,6 +599,17 @@ footer b,footer a{color:var(--on-dark)}
               <div class="opts" id="typeOpts"></div>
             </div>
 
+            <!-- 5-year rule (HDB only, 28 Dec 2026): "Not yet" = under 4 years 6 months, stops here and sends nothing -->
+            <div class="step" id="st-mop" hidden>
+              <p class="qt" data-ms="Adakah estet anda lebih 5 tahun?">Is your estate more than 5 years old?</p>
+              <div class="opts">
+                <button type="button" class="opt" data-field="mop" data-val="Yes" data-ms="Ya">Yes</button>
+                <button type="button" class="opt" data-field="mop" data-val="Within 6 months" data-ms="Dalam 6 bulan lagi">Within 6 months</button>
+                <button type="button" class="opt" data-field="mop" data-val="Not yet" data-ms="Belum lagi">Not yet</button>
+              </div>
+              <div class="next" id="mopNo" role="status" hidden><b data-ms="Maaf, kami belum boleh buat penilaian lagi.">Sorry, we can't do your valuation yet.</b><br><span data-ms="Flat HDB biasanya hanya boleh dijual selepas 5 tahun. Datang semula bila estet anda sudah 4 tahun 6 bulan, dan kami akan sediakan laporan anda.">HDB flats can usually be sold only after 5 years. Come back when your estate reaches 4 years 6 months, and we'll prepare your report.</span></div>
+            </div>
+
             <!-- Unit number -->
             <div class="step" id="st-unit" hidden>
               <label class="qt" for="unit" data-ms="Nombor unit anda?">What's your unit number?</label>
@@ -984,6 +995,22 @@ footer b,footer a{color:var(--on-dark)}
   }
   function withTimeout(promise, ms){ return Promise.race([promise, new Promise(function(_, rej){ setTimeout(function(){ rej(new Error("timeout")); }, ms); })]); }
 
+  function mopOk(){ return st.mop === "Yes" || st.mop === "Within 6 months"; }
+  function setMop(v){
+    st.mop = v;
+    document.querySelectorAll('#st-mop .opt').forEach(function(o){ o.setAttribute("aria-pressed", String(o.getAttribute("data-val") === v)); });
+    $("mopNo").hidden = v !== "Not yet";
+  }
+  document.querySelectorAll('#st-mop .opt').forEach(function(b){
+    b.addEventListener("click", function(){
+      setMop(b.getAttribute("data-val")); clearErr();
+      if (!mopOk()) { hideFrom(["st-unit","st-timeline","st-name","st-mobile"]); $("mopNo").scrollIntoView({block:"nearest", behavior:"smooth"}); return; }
+      show("st-unit");
+      if ($("unit").value.trim()) show("st-timeline");
+      if ($("unit").value.trim() && st.timeline) { show("st-name"); if ($("name").value.trim()) show("st-mobile"); }
+    });
+  });
+
   function setKind(kind, counts){
     st.property = kind; st.hdbCounts = counts || null; st.unitType = "";
     var L = T[lang], keys, map, q;
@@ -1008,10 +1035,10 @@ footer b,footer a{color:var(--on-dark)}
         st.unitType = b.getAttribute("data-type");
         $("typeOpts").querySelectorAll(".opt").forEach(function(o){ o.setAttribute("aria-pressed", String(o === b)); });
         clearErr();
-        if (st.property === "Landed") { $("st-unit").hidden = true; show("st-timeline"); } else show("st-unit");
+        if (st.property === "Landed") { $("st-unit").hidden = true; show("st-timeline"); } else if (st.property === "HDB" && !mopOk()) show("st-mop"); else show("st-unit");
       });
     });
-    hideFrom(["st-unit","st-timeline","st-name","st-mobile"]);
+    hideFrom(["st-mop","st-unit","st-timeline","st-name","st-mobile"]);
     show("st-type");
   }
 
@@ -1020,7 +1047,7 @@ footer b,footer a{color:var(--on-dark)}
     if (!st.address) { $("found").hidden = true; return; }
     $("found").innerHTML = '<span>'+st.address+'</span><span class="muted">· '+(L.kind[st.property] || "")+'</span><button type="button" id="changeKind">'+L.notRight+'</button>';
     $("found").hidden = false;
-    $("changeKind").addEventListener("click", function(){ hideFrom(["st-type","st-unit","st-timeline","st-name","st-mobile"]); show("st-kind"); });
+    $("changeKind").addEventListener("click", function(){ hideFrom(["st-type","st-mop","st-unit","st-timeline","st-name","st-mobile"]); show("st-kind"); });
   }
 
   function lookup(){
@@ -1028,8 +1055,8 @@ footer b,footer a{color:var(--on-dark)}
     if (!/^\d{6}$/.test(pc)) { fail(T[lang].errPostal, $("postal")); return; }
     clearErr();
     if (pc === st.postal && st.property) return;
-    st.postal = pc; st.area = areaFromPostal(pc); st.address = ""; st.property = "";
-    hideFrom(["st-kind","st-type","st-unit","st-timeline","st-name","st-mobile"]);
+    st.postal = pc; st.area = areaFromPostal(pc); st.address = ""; st.property = ""; setMop("");
+    hideFrom(["st-kind","st-type","st-mop","st-unit","st-timeline","st-name","st-mobile"]);
     // Address is looked up after the lead submits (OneMap now needs a server-side token).
     $("found").hidden = true;
     setKind("HDB");
@@ -1069,7 +1096,8 @@ footer b,footer a{color:var(--on-dark)}
     if (st.property && !$("st-type").hidden) {
       var keep = st.unitType; setKind(st.property, st.hdbCounts); st.unitType = keep;
       $("typeOpts").querySelectorAll(".opt").forEach(function(o){ o.setAttribute("aria-pressed", String(o.getAttribute("data-type") === keep)); });
-      if (keep) { if (st.property !== "Landed") $("st-unit").hidden = false; if ($("unit").value.trim() || st.property === "Landed") $("st-timeline").hidden = false; if (st.timeline) $("st-name").hidden = false; if ($("name").value.trim()) $("st-mobile").hidden = false; }
+      if (keep && st.property === "HDB") $("st-mop").hidden = false;
+      if (keep && (st.property !== "HDB" || mopOk())) { if (st.property !== "Landed") $("st-unit").hidden = false; if ($("unit").value.trim() || st.property === "Landed") $("st-timeline").hidden = false; if (st.timeline) $("st-name").hidden = false; if ($("name").value.trim()) $("st-mobile").hidden = false; }
     }
     foundLine();
   }
@@ -1078,6 +1106,7 @@ footer b,footer a{color:var(--on-dark)}
     e.preventDefault();
     var L = T[lang];
     var mobile = digits($("mobile").value).replace(/^65(?=\d{8}$)/,"");
+    if (st.property === "HDB" && !mopOk()) { show("st-mop"); return; }
     if (!/^[89]\d{7}$/.test(mobile)) { fail(L.errMobile, $("mobile")); return; }
     // 12 Dec 2026: registered agents can't use the valuation form (checked on the server, /api/agent)
     if (agentChecked !== mobile) {
@@ -1091,7 +1120,7 @@ footer b,footer a{color:var(--on-dark)}
     }
     var typeLabel = st.property === "HDB" ? T.en.hdb[st.unitType] : st.property === "Condo" ? T.en.condo[st.unitType] : T.en.landed[st.unitType];
     var d = {name:$("name").value.trim(), mobile:mobile, postal:st.postal, address:st.address, unit:$("unit").value.trim(),
-             property:st.property, unitType:typeLabel || "", area:st.area, timeline:st.timeline || ""};
+             property:st.property, unitType:typeLabel || "", area:st.area, timeline:st.timeline || "", estate5y:st.property === "HDB" ? st.mop : ""};
     last = d;
     try {
       if (window.gtag) gtag("set", "user_data", {
@@ -1105,7 +1134,7 @@ footer b,footer a{color:var(--on-dark)}
     if (LEAD_WEBHOOK) {
       var body = new URLSearchParams({
         submitted_at:stamp, name:d.name, mobile:mobile.slice(0,4)+" "+mobile.slice(4), wa_link:"https://wa.me/65"+mobile,
-        postal_code:d.postal, address:d.address, unit_no:d.unit, property:d.property, unit_type:d.unitType, area:d.area, timeline:d.timeline,
+        postal_code:d.postal, address:d.address, unit_no:d.unit, property:d.property, unit_type:d.unitType, area:d.area, timeline:d.timeline, estate_5y:d.estate5y,
         language:lang, page:SOURCE + " | " + location.href
       });
       try { fetch(LEAD_WEBHOOK, {method:"POST", mode:"no-cors", body:body}); } catch(x){}
