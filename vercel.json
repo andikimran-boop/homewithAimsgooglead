@@ -62,6 +62,30 @@
       ],
       "destination": "/punggol-sengkang/",
       "permanent": false
+    },
+    {
+      "source": "/bukit-batok",
+      "has": [
+        {
+          "type": "query",
+          "key": "utm_content",
+          "value": "b1-ad3-story"
+        }
+      ],
+      "destination": "/near-parents/",
+      "permanent": false
+    },
+    {
+      "source": "/bukit-batok/",
+      "has": [
+        {
+          "type": "query",
+          "key": "utm_content",
+          "value": "b1-ad3-story"
+        }
+      ],
+      "destination": "/near-parents/",
+      "permanent": false
     }
   ]
 }
