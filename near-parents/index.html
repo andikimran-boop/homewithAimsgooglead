@@ -682,11 +682,11 @@ footer b,footer a{color:var(--on-dark)}
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow" data-ms="Jualan terkini · 12 bulan lepas">Recent sales · last 12 months</p>
-        <h2 data-ms="Apa yang jiran anda dapat tahun ini">What your neighbours sold for this year</h2>
+        <h2 data-ms="Harga flat yang terjual di bandar-bandar ini tahun ini">What flats in these towns sold for this year</h2>
       </div>
       <p class="swipe-hint" data-ms="Leret untuk lihat 8 blok →">Swipe to see all 8 blocks →</p>
       <div class="blocks" id="blocks"></div>
-      <p class="source" data-ms="Sumber: data harga jualan semula flat HDB di data.gov.sg, permohonan berdaftar Dis 2025 hingga Nov 2026. Bilangan dalam kurungan ialah jumlah jualan. Ini harga lepas, bukan penilaian.">Source: HDB resale flat prices on data.gov.sg, registered Dec 2025 to Nov 2026. Numbers in brackets are how many sold. These are past prices, not a valuation.</p>
+      <p class="source" data-ms="Sumber: data harga jualan semula flat HDB di data.gov.sg, permohonan berdaftar Dis 2025 hingga Nov 2026. Blok dengan pajakan bermula 2000 atau lebih awal. Bilangan dalam kurungan ialah jumlah jualan. Ini harga lepas, bukan penilaian.">Source: HDB resale flat prices on data.gov.sg, registered Dec 2025 to Nov 2026. Blocks with leases from 2000 or earlier. Numbers in brackets are how many sold. These are past prices, not a valuation.</p>
       <p class="nudge"><span data-ms="Tingkat dan saiz flat anda boleh ubah harga ini sebanyak $50k atau lebih.">Your floor and size can swing this by $50k+.</span> <a href="#check" data-ms="Dapatkan anggaran harga flat anda →">Get your flat's estimated price →</a></p>
       <div class="cta-row"><a class="btn" href="#check" data-ms="Semak harga flat saya">Check my flat's price</a></div>
     </div>
@@ -838,17 +838,18 @@ footer b,footer a{color:var(--on-dark)}
   var LEAD_WEBHOOK = "https://hook.eu1.make.com/r2xwq6c4xa2bv7gpruswla6e7w3pw9v8";
 
   /* ===== DATA: HDB resale (data.gov.sg). [type, min, max, sales] in S$ thousands. =====
-     Punggol and Sengkang, leases from 2010, resale applications registered Dec 2025 – Nov 2026 (pulled 14 Dec 2026).
-     Busiest block per street with both 4-room and 5-room sales. /east redirects to / (vercel.json). / is the control body; /near-parents and /space copy it and change only head tags + headline. */
+     /near-parents ONLY: Tampines, Bedok, Woodlands and Jurong East (the towns in the near-parents ads), leases from 2000 or earlier,
+     resale applications registered Dec 2025 – Nov 2026 (pulled 29 Dec 2026). Two busiest blocks per town, on different streets, with at least 2 sales each of 4-room and 5-room.
+     Keep this block, its heading and its source line when re-copying the body from /. /east redirects to / (vercel.json). / is the control body; /near-parents and /space copy it and change only head tags + headline. */
   var BLOCKS = [
-    {town:"Punggol", blk:"422A Northshore Dr", lease:2021, rows:[["4 ROOM",708,848,7],["5 ROOM",880,1100,16]]},
-    {town:"Sengkang", blk:"356B Anchorvale Lane", lease:2021, rows:[["4 ROOM",645,728,4],["5 ROOM",840,1013,12]]},
-    {town:"Punggol", blk:"308A Punggol Walk", lease:2016, rows:[["4 ROOM",668,785,11],["5 ROOM",877,935,4]]},
-    {town:"Sengkang", blk:"457A Sengkang West Rd", lease:2020, rows:[["4 ROOM",668,668,1],["5 ROOM",745,827,10]]},
-    {town:"Punggol", blk:"684A Edgedale Plains", lease:2018, rows:[["4 ROOM",640,750,5],["5 ROOM",733,810,7]]},
-    {town:"Sengkang", blk:"416B Fernvale Link", lease:2016, rows:[["4 ROOM",648,675,5],["5 ROOM",780,850,5]]},
-    {town:"Punggol", blk:"288A Punggol Pl", lease:2013, rows:[["4 ROOM",713,805,6],["5 ROOM",955,975,2]]},
-    {town:"Sengkang", blk:"338A Anchorvale Cres", lease:2018, rows:[["4 ROOM",686,739,6],["5 ROOM",815,835,3]]}
+    {town:"Tampines", blk:"722 Tampines St 72", lease:1997, rows:[["4 ROOM",650,680,3],["5 ROOM",761,850,6]]},
+    {town:"Bedok", blk:"771 Bedok Reservoir View", lease:2000, rows:[["4 ROOM",674,800,3],["5 ROOM",738,830,5]]},
+    {town:"Woodlands", blk:"899A Woodlands Dr 50", lease:1997, rows:[["4 ROOM",540,565,4],["5 ROOM",615,660,5]]},
+    {town:"Jurong East", blk:"267 Toh Guan Rd", lease:1998, rows:[["4 ROOM",670,674,2],["5 ROOM",720,810,5]]},
+    {town:"Tampines", blk:"864 Tampines St 83", lease:1988, rows:[["4 ROOM",640,680,4],["5 ROOM",790,870,4]]},
+    {town:"Bedok", blk:"723 Bedok Reservoir Rd", lease:1984, rows:[["4 ROOM",630,630,2],["5 ROOM",793,960,3]]},
+    {town:"Woodlands", blk:"786D Woodlands Dr 60", lease:1997, rows:[["4 ROOM",505,545,3],["5 ROOM",620,675,5]]},
+    {town:"Jurong East", blk:"204 Jurong East St 21", lease:1983, rows:[["4 ROOM",510,540,3],["5 ROOM",703,710,2]]}
   ];
   var SOLD_NE = [
     {img:"/img/sold-1.webp", area:"Punggol · Sumang", blk:"Blk 325B Sumang Walk", type:"4 ROOM", sqm:93},
