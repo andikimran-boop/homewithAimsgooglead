@@ -61,6 +61,8 @@ fbq('track', 'PageView');
 @font-face{font-family:'Instrument Serif Fallback';src:local('Times New Roman'),local('Liberation Serif');size-adjust:82.9%;ascent-override:119.5%;descent-override:37.4%;line-gap-override:0%}
 @font-face{font-family:'Figtree Fallback';src:local('Arial'),local('Liberation Sans');size-adjust:100.5%;ascent-override:94.5%;descent-override:24.9%;line-gap-override:0%}
 @media (min-width:1100px){#sold .sold{grid-auto-columns:minmax(200px,1fr)}}
+#sold .np{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:34px 14px 14px;background:#e7ddcb;color:#173a35;font-weight:700;font-size:20px;line-height:1.2}
+#sold .ph{position:relative}
 </style>
 
 <style>
@@ -856,10 +858,10 @@ footer b,footer a{color:var(--on-dark)}
   /* /near-parents ONLY: where each family sold and where they bought near their parents. Photos are of the homes sold. Keep when re-copying the body from /. */
   var SOLD = [
     {img:"/img/sold-1.webp", blk:"Blk 325B Sumang Walk", from:"Punggol", to:"Tampines"},
-    {img:"/img/sold-4.webp", blk:"Blk 665C Punggol Drive", from:"Punggol", to:"Pasir Ris"},
-    {img:"/img/sold-2.webp", blk:"Blk 120B Edgedale Plains", from:"Punggol", to:"Pasir Ris"},
+    {img:"", blk:"Blk 336D Anchorvale Crescent", from:"Sengkang", to:"Woodlands"},
+    {img:"/img/sold-878b.webp", blk:"Blk 878B Tampines Ave 8", from:"Tampines 4-room", to:"5-room", near:"Tampines"},
     {img:"/img/sold-610b.webp", blk:"Blk 610B Tampines North Drive 1", from:"Tampines", to:"Chai Chee"},
-    {img:"/img/sold-460c.webp", blk:"Blk 460C Bukit Batok West Ave 9", from:"Bukit Batok West", to:"Bukit Batok East"}
+    {img:"", blk:"Bukit Batok West", from:"Bukit Batok West", to:"Jurong East"}
   ];
 
   /* ===== TEXT ===== */
@@ -903,7 +905,7 @@ footer b,footer a{color:var(--on-dark)}
     }).join("");
     $("soldList").innerHTML = SOLD.map(function(s){
       var n = s.blk.indexOf("Blk ")===0 ? s.blk.replace("Blk ","").split(" ")[0] : "";
-      return '<article><div class="ph">'+(n?'<span class="bn">'+n+'</span>':'')+'<img src="'+s.img+'" alt="'+s.blk+'" loading="lazy" onerror="this.remove()"><span class="tag">'+L.sold+'</span></div><div class="meta"><small>'+s.blk+'</small><b>'+s.from+' → '+s.to+'</b><span>'+L.moved(s.to)+'</span></div></article>';
+      return '<article><div class="ph">'+(n?'<span class="bn">'+n+'</span>':'')+''+(s.img?'<img src="'+s.img+'" alt="'+s.blk+'" loading="lazy" onerror="this.remove()">':'<span class="np">'+s.from+'</span>')+'<span class="tag">'+L.sold+'</span></div><div class="meta"><small>'+s.blk+'</small><b>'+s.from+' → '+s.to+'</b><span>'+L.moved(s.near||s.to)+'</span></div></article>';
     }).join("");
   }
 
