@@ -61,8 +61,6 @@ fbq('track', 'PageView');
 @font-face{font-family:'Instrument Serif Fallback';src:local('Times New Roman'),local('Liberation Serif');size-adjust:82.9%;ascent-override:119.5%;descent-override:37.4%;line-gap-override:0%}
 @font-face{font-family:'Figtree Fallback';src:local('Arial'),local('Liberation Sans');size-adjust:100.5%;ascent-override:94.5%;descent-override:24.9%;line-gap-override:0%}
 @media (min-width:1100px){#sold .sold{grid-auto-columns:minmax(200px,1fr)}}
-#sold .np{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:34px 14px 14px;background:#e7ddcb;color:#173a35;font-weight:700;font-size:20px;line-height:1.2}
-#sold .ph{position:relative}
 </style>
 
 <style>
@@ -699,11 +697,11 @@ footer b,footer a{color:var(--on-dark)}
   <section id="sold">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow" data-ms="Jual dan beli dengan kami">Sold and bought with us</p>
-        <h2 data-ms="Mereka jual, dan pindah dekat ibu bapa">They sold, and moved near their parents</h2>
+        <p class="eyebrow" data-ms="Keluarga yang kami bantu">Families we've served</p>
+        <h2 data-ms="Pindah dekat ibu bapa anda">Moving near your parents</h2>
       </div>
-      <div class="sold" id="soldList" tabindex="0" role="region" aria-label="Families who sold and moved near their parents"></div>
-      <p class="source" style="color:var(--muted)" data-ms="Gambar menunjukkan rumah yang dijual.">Photos show the homes they sold.</p>
+      <div class="sold" id="soldList" tabindex="0" role="region" aria-label="Moves near parents"></div>
+      <p class="source" style="color:var(--muted)" data-ms="Gambar menunjukkan rumah yang pernah kami pasarkan. Kad tanpa tanda Terjual mungkin menunjukkan rumah lain.">Photos show homes we've marketed. Cards without a Sold tag may show a different home.</p>
 
       <div class="sec-head sub">
         <h2 data-ms="Apa kata mereka tentang kami">What people say about us</h2>
@@ -858,16 +856,16 @@ footer b,footer a{color:var(--on-dark)}
   /* /near-parents ONLY: where each family sold and where they bought near their parents. Photos are of the homes sold. Keep when re-copying the body from /. */
   var SOLD = [
     {img:"/img/sold-1.webp", blk:"Blk 325B Sumang Walk", from:"Punggol", to:"Tampines"},
-    {img:"", blk:"Blk 336D Anchorvale Crescent", from:"Sengkang", to:"Woodlands"},
-    {img:"/img/sold-878b.webp", blk:"Blk 878B Tampines Ave 8", from:"Tampines 4-room", to:"5-room", near:"Tampines"},
+    {sv:1, img:"/img/sold-4.webp", blk:"Blk 336D Anchorvale Crescent", from:"Sengkang", to:"Woodlands"},
+    {sv:1, img:"/img/sold-878b.webp", blk:"Blk 878B Tampines Ave 8", from:"Tampines 4-room", to:"5-room", near:"Tampines"},
     {img:"/img/sold-610b.webp", blk:"Blk 610B Tampines North Drive 1", from:"Tampines", to:"Chai Chee"},
-    {img:"", blk:"Bukit Batok West", from:"Bukit Batok West", to:"Jurong East"}
+    {sv:1, img:"/img/sold-460c.webp", blk:"Bukit Batok West", from:"Bukit Batok West", to:"Jurong East"}
   ];
 
   /* ===== TEXT ===== */
   var T = {
     en:{type:{"3 ROOM":"3-room","4 ROOM":"4-room","5 ROOM":"5-room","EXECUTIVE":"Executive"}, sales:function(n){return n+(n===1?" sale":" sales")},
-        waHi:"Hi Andik & Mirta, I'd like to ask about selling my home.", lease:"Lease ", sold:"SOLD", moved:function(t){return "Sold, then bought near their parents in "+t}, ty:function(nm){return "Thank you, "+nm+"!"},
+        waHi:"Hi Andik & Mirta, I'd like to ask about selling my home.", lease:"Lease ", sold:"SOLD", moved:function(t){return "Sold, then bought near their parents in "+t}, served:function(t){return "We've served a family here. Parents in "+t+"? We can plan it with you"}, ty:function(nm){return "Thank you, "+nm+"!"},
         qHdb:"What type of flat is it?", qCondo:"How many bedrooms?", qLanded:"What type of landed home?",
         hdb:{"2 ROOM":"2-room","3 ROOM":"3-room","4 ROOM":"4-room","5 ROOM":"5-room","EA":"Executive Apartment","EM":"Executive Maisonette (EM)","EC":"Executive Condo (EC)","OTHER":"Other"},
         condo:{"1BR":"1-bedroom","2BR":"2-bedroom","3BR":"3-bedroom","4BR":"4-bedroom","5BR":"5-bedroom or more"},
@@ -877,7 +875,7 @@ footer b,footer a{color:var(--on-dark)}
         errPostal:"Please enter your 6-digit postal code.", errUnit:"Please enter your unit number, e.g. #12-345.", errName:"Please enter your name.", errMobile:"Please enter an 8-digit Singapore mobile number starting with 8 or 9.",
         waLead:function(d){return "Hi Andik & Mirta, I'd like a sale check.\nName: "+d.name+"\nAddress: "+d.address+" "+d.unit+" (S"+d.postal+")\nProperty: "+d.property+" "+d.unitType}},
     ms:{type:{"3 ROOM":"3-bilik","4 ROOM":"4-bilik","5 ROOM":"5-bilik","EXECUTIVE":"Eksekutif"}, sales:function(n){return n+" jualan"},
-        waHi:"Assalamualaikum Andik & Mirta, saya nak tanya pasal jual rumah.", lease:"Pajakan ", sold:"TERJUAL", moved:function(t){return "Jual, kemudian beli dekat ibu bapa di "+t}, ty:function(nm){return "Terima kasih, "+nm+"!"},
+        waHi:"Assalamualaikum Andik & Mirta, saya nak tanya pasal jual rumah.", lease:"Pajakan ", sold:"TERJUAL", moved:function(t){return "Jual, kemudian beli dekat ibu bapa di "+t}, served:function(t){return "Kami pernah bantu keluarga di sini. Ibu bapa di "+t+"? Kami boleh bantu rancang"}, ty:function(nm){return "Terima kasih, "+nm+"!"},
         qHdb:"Jenis flat anda?", qCondo:"Berapa bilik tidur?", qLanded:"Jenis rumah landed?",
         hdb:{"2 ROOM":"2-bilik","3 ROOM":"3-bilik","4 ROOM":"4-bilik","5 ROOM":"5-bilik","EA":"Eksekutif (EA)","EM":"Eksekutif Maisonette (EM)","EC":"Kondo Eksekutif (EC)","OTHER":"Lain-lain"},
         condo:{"1BR":"1 bilik","2BR":"2 bilik","3BR":"3 bilik","4BR":"4 bilik","5BR":"5 bilik atau lebih"},
@@ -905,7 +903,7 @@ footer b,footer a{color:var(--on-dark)}
     }).join("");
     $("soldList").innerHTML = SOLD.map(function(s){
       var n = s.blk.indexOf("Blk ")===0 ? s.blk.replace("Blk ","").split(" ")[0] : "";
-      return '<article><div class="ph">'+(n?'<span class="bn">'+n+'</span>':'')+''+(s.img?'<img src="'+s.img+'" alt="'+s.blk+'" loading="lazy" onerror="this.remove()">':'<span class="np">'+s.from+'</span>')+'<span class="tag">'+L.sold+'</span></div><div class="meta"><small>'+s.blk+'</small><b>'+s.from+' → '+s.to+'</b><span>'+L.moved(s.near||s.to)+'</span></div></article>';
+      return '<article><div class="ph">'+(n?'<span class="bn">'+n+'</span>':'')+'<img src="'+s.img+'" alt="'+(s.sv?s.from:s.blk)+'" loading="lazy" onerror="this.remove()">'+(s.sv?'':'<span class="tag">'+L.sold+'</span>')+'</div><div class="meta"><small>'+s.blk+'</small><b>'+s.from+' → '+s.to+'</b><span>'+(s.sv?L.served:L.moved)(s.near||s.to)+'</span></div></article>';
     }).join("");
   }
 
